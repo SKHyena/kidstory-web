@@ -1452,22 +1452,34 @@ html {
 }
 .classic-books {
   display: flex;
-  gap: 28px;
+  flex-wrap: wrap;
+  justify-content: center;
+  column-gap: 28px;
+  row-gap: 18px;
   align-items: flex-start;
   padding-inline: 10px;
 }
+/* 명작 5권: 데스크톱·태블릿은 3권 + 2권 두 줄, 책마다 기울기를 번갈아 흩어 놓은 느낌을 유지한다. */
 .classic-books figure {
-  flex: 1;
+  flex: 0 0 calc((100% - 56px) / 3);
   min-width: 0;
   transform: rotate(-6deg);
 }
-.classic-books figure + figure {
+.classic-books figure:nth-child(2) {
   transform: rotate(7deg);
   margin-top: 40px;
 }
 .classic-books figure:nth-child(3) {
   transform: rotate(-4deg);
   margin-top: 12px;
+}
+.classic-books figure:nth-child(4) {
+  transform: rotate(5deg);
+  margin-top: 6px;
+}
+.classic-books figure:nth-child(5) {
+  transform: rotate(-5deg);
+  margin-top: 26px;
 }
 .classic-books figcaption {
   font-size: 14px;
@@ -3097,6 +3109,9 @@ button[aria-pressed="true"] > .choice-check {
     width: 100%;
     gap: 20px;
     max-width: 420px;
+    /* 모바일은 두 줄 대신 가로로 넘겨 본다. */
+    flex-wrap: nowrap;
+    justify-content: flex-start;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     scrollbar-width: thin;

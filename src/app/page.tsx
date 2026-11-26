@@ -409,7 +409,7 @@ export default function HomePage() {
               </h2>
               <p>
                 <ResponsiveCopy compact={<>오래 사랑받은 명작 동화를<br />아름다운 그림과 함께, 무료로.</>}>
-                  빨간 모자, 아기 돼지 삼 형제, 브레멘 음악대.
+                  빨간 모자, 라푼젤부터 우리 전래동화 금도끼 은도끼까지.
                   <br />
                   오래 사랑받은 이야기를 아름다운 그림과 함께.
                   <br />
@@ -461,6 +461,34 @@ export default function HomePage() {
                 </div>
                 <figcaption>
                   브레멘 음악대 <span>명작 동화</span>
+                </figcaption>
+              </figure>
+              <figure>
+                <div className="book-cover">
+                  <Image
+                    src="/images/landing/rapunzel.webp"
+                    alt="노을 진 숲 위 높은 탑 창가에서 긴 금발을 늘어뜨린 라푼젤 삽화"
+                    width={750}
+                    height={1125}
+                    sizes="(max-width: 760px) 42vw, 190px"
+                  />
+                </div>
+                <figcaption>
+                  라푼젤 <span>명작 동화</span>
+                </figcaption>
+              </figure>
+              <figure>
+                <div className="book-cover">
+                  <Image
+                    src="/images/landing/golden-axe.webp"
+                    alt="연못에서 금도끼를 들고 나타난 산신령과 나무꾼 삽화"
+                    width={750}
+                    height={1125}
+                    sizes="(max-width: 760px) 42vw, 190px"
+                  />
+                </div>
+                <figcaption>
+                  금도끼 은도끼 <span>전래 동화</span>
                 </figcaption>
               </figure>
             </div>
