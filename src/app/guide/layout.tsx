@@ -14,7 +14,6 @@ export default function GuideLayout({ children }: { children: ReactNode }) {
             KidStory
           </Link>
           <a className="guide-nav-steps" href="#making-a-book">만드는 순서</a>
-          <a className="guide-nav-steps" href="#first-book-cost">필요한 크레딧</a>
           <a className="guide-button guide-button--small" href="#story-download">
             앱 다운로드 <ArrowUpRight size={16} aria-hidden="true" />
           </a>

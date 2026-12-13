@@ -263,3 +263,24 @@
 .guide-character-compare figcaption { margin-top: .62rem; color: var(--guide-muted); font-size: .78rem; line-height: 1.55; }
 .guide-character-app { margin-top: .9rem; }
 .guide-character-app summary { margin-bottom: .65rem; color: var(--guide-accent); font-size: .9rem; font-weight: 750; cursor: pointer; }
+
+.guide-feature--standalone { padding-left: .65rem; }
+.guide-feature--standalone::before { left: 1rem; }
+.guide-feature-note, .guide-levels { padding: clamp(.85rem, 2.6vw, 1.6rem); border-radius: 1rem; border: 1px solid var(--guide-line); background: #f6edf9; }
+.guide-feature-note h4 { margin: 0 0 .45rem; color: var(--guide-accent); font-size: .88rem; font-weight: 750; }
+.guide-feature-note blockquote { margin: 0; padding: .85rem; border-radius: .6rem; background: #fffcf8; font-weight: 650; line-height: 1.7; }
+.guide-levels { display: grid; gap: .65rem; }
+.guide-levels > div { padding: .75rem .82rem; border-radius: .65rem; background: #fffcf8; line-height: 1.58; }
+.guide-levels dt { color: var(--guide-accent); font-weight: 750; }
+.guide-levels dd { margin-top: .15rem; font-size: .94rem; color: var(--guide-muted); }
+.guide-feature-art img { display: block; width: 100%; height: auto; border-radius: .75rem; }
+.guide-feature-art figcaption { margin-top: .62rem; color: var(--guide-muted); font-size: .8rem; line-height: 1.5; }
+.guide-cta--feature { margin-top: clamp(2rem, 5vw, 3.8rem); }
+.guide-related { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; padding-block: 1rem .2rem; }
+.guide-related a { display: flex; align-items: center; justify-content: space-between; gap: .45rem; padding: .82rem; border: 1px solid var(--guide-line); border-radius: .7rem; background: #fffdf8; color: var(--guide-accent); font-size: .9rem; font-weight: 750; text-decoration: none; }
+.guide-related a:hover { background: var(--guide-panel); }
+.guide-related svg { flex: none; }
+
+@media (max-width: 600px) {
+  .guide-related { grid-template-columns: 1fr; }
+}

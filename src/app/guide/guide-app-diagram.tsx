@@ -5,22 +5,23 @@ import type { ReactNode } from "react";
 const appStages = ["주인공", "이야기 설정", "원고 확인", "그림 만들기"];
 const fullTitles = ["", "새로운 동화 만들기", "이야기 확인·수정", "그림 만들기"];
 
-export function GuideAppDiagram({ step, children, action }: {
+export function GuideAppDiagram({ step, children, action, title }: {
   step: 1 | 2 | 3;
   children: ReactNode;
   action: string;
+  title?: string;
 }) {
   return (
     <figure className="guide-screen">
       <div className="guide-diagram">
-        <div className="guide-diagram-title"><ArrowLeft size={17} aria-hidden="true" />{fullTitles[step]}</div>
-        <ol className="guide-diagram-progress" aria-label="앱의 동화 만들기 단계">
+        <div className="guide-diagram-title"><ArrowLeft size={17} aria-hidden="true" />{title ?? fullTitles[step]}</div>
+        {!title && <ol className="guide-diagram-progress" aria-label="앱의 동화 만들기 단계">
           {appStages.map((stage, i) => (
             <li key={stage} aria-current={i === step ? "step" : undefined} className={i < step ? "complete" : undefined}>
               <span aria-hidden="true">{i < step ? "✓" : i + 1}</span>{stage}
             </li>
           ))}
-        </ol>
+        </ol>}
         <div className="guide-diagram-body">{children}</div>
         <div className="guide-diagram-footer"><span>{action}</span></div>
       </div>
