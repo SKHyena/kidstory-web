@@ -10,10 +10,10 @@ import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import { AndroidDownload } from "@/components/landing/android-download";
 import { AppStoreDownload } from "@/components/landing/app-store-download";
-import { GuideScreen } from "@/app/guide/guide-screen";
+import { GuideScreen, HabitSettingsScreen } from "@/app/guide/guide-screen";
+import { CharacterGuideCarousel } from "@/app/guide/character-guide-carousel";
 import { GuideStorySettings, GuideManuscript, GuideIllustration } from "@/app/guide/guide-app-diagram";
 import { CopyStoryExample } from "@/app/guide/copy-story-example";
-import { FooterLegal } from "@/components/footer-legal";
 import { CREDIT_RATES } from "@/lib/pricing";
 
 export const storyExample = "숲에서 길을 잃은 아기 공룡이 가족을 찾는 이야기로 만들어 주세요. 주인공이 공룡과 함께 발자국을 따라가고, 마지막에는 다 같이 저녁을 먹으며 끝내 주세요.";
@@ -37,26 +37,11 @@ export const storyExample = "숲에서 길을 잃은 아기 공룡이 가족을 
           <span className="guide-step-number" aria-hidden="true">1</span>
           <h3>사진으로 우리 아이<br />캐릭터 만들기</h3>
           <p>아이 상세 화면에서 <strong>동화 속 우리 아이</strong>를 열어요. 등록한 사진이 없다면 <strong>사진 등록하기</strong>를, 다른 사진을 쓰고 싶다면 <strong>다른 사진으로 바꾸기</strong>를 눌러요.</p>
-          <p>얼굴과 머리 모양이 잘 보이는 사진 한 장을 골라 보세요. 사진 사용 안내를 확인한 뒤 <strong>이 사진으로 그리기</strong>를 누르면 사진을 참고해 따뜻한 수채화 캐릭터를 만들어요.</p>
+          <p>얼굴과 머리 모양이 잘 보이는 사진 한 장을 골라 보세요. 사진 사용 안내를 확인한 뒤 <strong>캐릭터 그리기</strong>를 누르면 사진을 참고해 따뜻한 수채화 캐릭터를 만들어요. 새 모습을 추가할 때는 <strong>이 사진으로 그리기</strong>로 표시돼요.</p>
           <p>완성된 정면 그림과 표정을 살펴보고 <strong>이 모습으로 정하기</strong>를 눌러요. 이때 고른 캐릭터가 다음 동화부터 주인공으로 나와요. 바로 만들고 싶다면 <strong>이 캐릭터로 동화 만들기</strong>를 누르면 됩니다.</p>
-          <details className="guide-character-app">
-            <summary>앱에서 대표 캐릭터를 고르는 화면</summary>
-            <GuideScreen src="/images/landing/screens/iphone_character_select.webp" alt="여러 캐릭터 모습을 보고 대표 캐릭터를 선택하는 KidStory 앱 화면" caption="동화 속 우리 아이 · 대표 캐릭터 선택" />
-          </details>
+          <p className="guide-flow-note">옆의 화면을 오른쪽으로 넘기면 사진 등록부터 대표 캐릭터 선택까지 볼 수 있어요.</p>
         </div>
-        <figure className="guide-character-compare">
-          <div className="guide-character-pair">
-            <div>
-              <Image src="/images/landing/harin-photo-example-v3.webp" alt="보라색 티셔츠를 입은 아이의 실사 스타일 예시 사진" width={1000} height={1333} sizes="(max-width: 760px) 44vw, 240px" />
-              <span>등록할 사진 예시</span>
-            </div>
-            <div>
-              <Image src="/images/landing/jieun-character.webp" alt="같은 머리 모양과 보라색 티셔츠를 담은 수채화 캐릭터 예시" width={1024} height={1536} sizes="(max-width: 760px) 44vw, 240px" />
-              <span>완성된 수채화 캐릭터</span>
-            </div>
-          </div>
-          <figcaption>왼쪽은 AI로 만든 실사 스타일 예시 사진이에요. 오른쪽은 그 사진을 바탕으로 만든 캐릭터 예시입니다.</figcaption>
-        </figure>
+        <CharacterGuideCarousel />
       </li>
       <li id="choose-story">
         <div className="guide-flow-copy">
@@ -71,7 +56,13 @@ export const storyExample = "숲에서 길을 잃은 아기 공룡이 가족을 
             <CopyStoryExample text={storyExample} />
           </div>
         </div>
-        <GuideStorySettings />
+        <div className="guide-settings-capture">
+          <HabitSettingsScreen />
+          <details className="guide-character-app">
+            <summary>동화 주제와 이야기 길이 설정 보기</summary>
+            <GuideStorySettings />
+          </details>
+        </div>
       </li>
       <li id="edit-manuscript">
         <div className="guide-flow-copy">
@@ -138,5 +129,3 @@ export const storyExample = "숲에서 길을 잃은 아기 공룡이 가족을 
     <Image src="/images/landing/download-cards.webp" alt="" width={1440} height={864} sizes="(max-width: 760px) 90vw, 580px" />
   </div>
 </section>
-
-<footer className="guide-shell guide-footer"><FooterLegal /></footer>
