@@ -5,7 +5,6 @@ import { ArrowDown, ArrowRight } from "lucide-react";
 import { notFound } from "next/navigation";
 import { SITE_URL } from "@/lib/site";
 import { guidePath, guidePosts } from "@/content/guide/posts";
-import { FooterLegal } from "@/components/footer-legal";
 
 type PageProps = { params: Promise<{ slug: string }> };
 
@@ -100,7 +99,6 @@ export default async function GuideArticle({ params }: PageProps) {
           <Link key={entry.slug} href={guidePath(entry.slug)}><span>{entry.title}</span><ArrowRight size={18} aria-hidden="true" /></Link>
         ))}
       </nav>
-      <footer className="guide-shell guide-footer"><FooterLegal /></footer>
     </main>
   );
 }

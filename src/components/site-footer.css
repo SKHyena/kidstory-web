@@ -1,0 +1,107 @@
+@font-face {
+  font-family: KidStoryWordmark;
+  src: url("/fonts/LoveYaLikeASister-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-display: swap;
+}
+
+.site-footer {
+  --footer-purple: #6b539d;
+  padding-block: 45px 25px;
+}
+
+.site-footer.site-container {
+  max-width: 1200px;
+  width: calc(100% - 96px);
+  margin-inline: auto;
+}
+
+.site-footer-wordmark {
+  font-family: KidStoryWordmark, cursive;
+  color: var(--footer-purple);
+  font-size: 35px;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+}
+
+.site-footer-wordmark .brand-star {
+  display: inline-block;
+  color: #b7995b;
+  font-family: serif;
+  font-size: 26px;
+  vertical-align: top;
+  margin-left: 5px;
+}
+
+.footer-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  align-items: center;
+}
+
+.site-footer .footer-top p {
+  color: #696174;
+  font-size: 11px;
+  line-height: 1.85;
+  margin-top: 15px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  font-size: 11px;
+  color: #696174;
+}
+
+.footer-links a {
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: var(--footer-purple);
+}
+
+.footer-bottom {
+  border-top: 1px solid #e6dfe5;
+  padding-top: 23px;
+  margin-top: 32px;
+  font-size: 10px;
+  color: #8d8294;
+  display: flex;
+  justify-content: space-between;
+}
+
+.footer-legal {
+  line-height: 1.7;
+}
+
+@media (max-width: 1024px) {
+  .site-footer.site-container { width: calc(100% - 56px); }
+  .footer-top { align-items: flex-start; }
+  .footer-links { max-width: 350px; justify-content: flex-end; }
+}
+
+@media (max-width: 760px) {
+  .site-footer { padding-top: 35px; }
+  .site-footer.site-container { width: calc(100% - 40px); }
+  .site-footer-wordmark { font-size: 29px; }
+  .footer-top { display: block; }
+  .site-footer .footer-top p { font-size: 12px; }
+  .footer-links {
+    justify-content: flex-start;
+    gap: 4px 18px;
+    margin-top: 18px;
+    max-width: none;
+    font-size: 12px;
+  }
+  .footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer-bottom { font-size: 9px; gap: 20px; }
+  .footer-bottom > span:last-child { display: none; }
+}
+
+@media (max-width: 360px) {
+  .site-footer.site-container { width: calc(100% - 32px); }
+}

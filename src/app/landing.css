@@ -1,10 +1,4 @@
 @font-face {
-  font-family: KidStoryWordmark;
-  src: url("/fonts/LoveYaLikeASister-Regular.ttf") format("truetype");
-  font-weight: 400;
-  font-display: swap;
-}
-@font-face {
   font-family: KidStoryGaegu;
   src: url("/fonts/Gaegu-Bold.woff2") format("woff2");
   font-style: normal;
@@ -264,14 +258,6 @@ html {
   font-weight: 500;
   letter-spacing: 0.5px;
   color: #918099;
-}
-.brand-star {
-  display: inline-block;
-  color: #b7995b;
-  font-family: serif;
-  font-size: 26px;
-  vertical-align: top;
-  margin-left: 5px;
 }
 .nav-links {
   display: flex;
@@ -2196,41 +2182,6 @@ button[aria-pressed="true"] > .choice-check {
   width: 100%;
   height: auto;
 }
-.site-footer {
-  padding-block: 45px 25px;
-}
-.footer-top {
-  display: flex;
-  justify-content: space-between;
-  gap: 30px;
-  align-items: center;
-}
-.footer-top p {
-  font-size: 11px;
-  margin-top: 15px;
-}
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-  font-size: 11px;
-  color: var(--muted);
-}
-.footer-links a:hover {
-  color: var(--purple);
-}
-.footer-bottom {
-  border-top: 1px solid #e6dfe5;
-  padding-top: 23px;
-  margin-top: 32px;
-  font-size: 10px;
-  color: #8d8294;
-  display: flex;
-  justify-content: space-between;
-}
-.footer-legal {
-  line-height: 1.7;
-}
 .mobile-break {
   display: none;
 }
@@ -2307,13 +2258,6 @@ button[aria-pressed="true"] > .choice-check {
   .store-link {
     padding-inline: 12px;
     font-size: 14px;
-  }
-  .footer-top {
-    align-items: flex-start;
-  }
-  .footer-links {
-    max-width: 350px;
-    justify-content: flex-end;
   }
   .price-card {
     padding: 28px;
@@ -2872,26 +2816,6 @@ button[aria-pressed="true"] > .choice-check {
     bottom: -7%;
     height: 53%;
   }
-  .site-footer {
-    padding-top: 35px;
-  }
-  .footer-top {
-    display: block;
-  }
-  .footer-links {
-    justify-content: flex-start;
-    gap: 15px 22px;
-    margin-top: 25px;
-    max-width: none;
-    font-size: 10px;
-  }
-  .footer-bottom {
-    font-size: 9px;
-    gap: 20px;
-  }
-  .footer-bottom > span:last-child {
-    display: none;
-  }
   .mobile-break {
     display: block;
   }
@@ -3177,9 +3101,6 @@ button[aria-pressed="true"] > .choice-check {
   .download-note { font-size: 10px; }
   .download-art { width: calc(100% + 20px); }
   .download-watercolor { height: 55%; bottom: -5%; left: -22%; right: -22%; }
-  .footer-top > div > p { font-size: 12px; }
-  .footer-links { font-size: 12px; gap: 4px 18px; margin-top: 18px; }
-  .footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
 }
 
 @media (max-width: 360px) {

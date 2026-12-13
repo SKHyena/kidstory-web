@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { guidePath, guidePosts } from "@/content/guide/posts";
-import { FooterLegal } from "@/components/footer-legal";
 
 const title = "동화 만들기 가이드";
 const description = "사진으로 우리 아이 캐릭터를 만들고, 생활 습관과 좋아하는 친구를 이야기에 담아 보세요.";
@@ -40,7 +39,6 @@ export default function GuidePage() {
           ))}
         </ul>
       </main>
-      <footer className="guide-shell guide-footer"><FooterLegal /></footer>
     </>
   );
 }
