@@ -114,6 +114,7 @@ export default function HomePage() {
             <a href="#features">KidStory 소개</a>
             <a href="#tablet">태블릿으로 읽기</a>
             <a href="#pricing">이용 요금</a>
+            <Link href="/guide">동화 가이드</Link>
           </div>
           <a href="#download" className="button nav-download">
             <span>앱 다운로드</span>
@@ -714,6 +715,7 @@ export default function HomePage() {
             <p>아이의 오늘이, 오래 간직할 이야기가 되도록.</p>
           </div>
           <div className="footer-links">
+            <Link href="/guide">동화 가이드</Link>
             <Link href="/privacy">개인정보처리방침</Link>
             <Link href="/terms">이용약관</Link>
             <Link href="/account-deletion">계정 및 데이터 삭제</Link>

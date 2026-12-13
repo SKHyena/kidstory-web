@@ -1,0 +1,126 @@
+---
+title: "아이 사진 한 장으로 맞춤 그림책 만드는 법"
+description: "KidStory 앱에서 캐릭터를 만들고, 이야기 주제를 고르고, 제목과 각 페이지를 직접 고쳐 그림책을 완성하는 순서를 보여드려요."
+tags: ["맞춤 동화", "앱 사용법"]
+author: "KidStory"
+date: "2026-12-13"
+---
+
+import Image from "next/image";
+import { ArrowUpRight } from "lucide-react";
+import { AndroidDownload } from "@/components/landing/android-download";
+import { AppStoreDownload } from "@/components/landing/app-store-download";
+import { GuideScreen } from "@/app/guide/guide-screen";
+import { GuideStorySettings, GuideManuscript, GuideIllustration } from "@/app/guide/guide-app-diagram";
+import { CopyStoryExample } from "@/app/guide/copy-story-example";
+import { FooterLegal } from "@/components/footer-legal";
+import { CREDIT_RATES } from "@/lib/pricing";
+
+export const storyExample = "숲에서 길을 잃은 아기 공룡이 가족을 찾는 이야기로 만들어 주세요. 주인공이 공룡과 함께 발자국을 따라가고, 마지막에는 다 같이 저녁을 먹으며 끝내 주세요.";
+
+<section className="guide-steps" id="making-a-book" aria-labelledby="guide-steps-title">
+  <div className="guide-shell">
+    <header className="guide-section-heading">
+      <h2 id="guide-steps-title">동화 한 권을 만드는 순서</h2>
+      <p>주인공을 고르는 순간부터 제목과 문장을 직접 고치고 책장을 넘기기까지, 앱 화면을 따라가 보세요.</p>
+    </header>
+    <nav className="guide-flow-nav" aria-label="동화 만드는 순서">
+      <a href="#make-character">캐릭터</a>
+      <a href="#choose-story">이야기 설정</a>
+      <a href="#edit-manuscript">원고 편집</a>
+      <a href="#make-illustrations">그림 만들기</a>
+      <a href="#read-story">완성된 책 읽기</a>
+    </nav>
+    <ol className="guide-flow">
+      <li id="make-character">
+        <div className="guide-flow-copy">
+          <span className="guide-step-number" aria-hidden="true">1</span>
+          <h3>사진으로 우리 아이<br />캐릭터 만들기</h3>
+          <p>아이 상세 화면의 <strong>동화 속 우리 아이</strong>를 열어요. 사진이 아직 없다면 <strong>사진 등록하기</strong>에서 얼굴이 잘 보이는 사진을 골라 주세요.</p>
+          <p>사진 사용 안내를 확인한 다음 <strong>이 사진으로 그리기</strong>를 누르세요. 수채화 캐릭터가 완성되면 표정과 모습을 확인하고 <strong>이 모습으로 정하기</strong>로 대표 캐릭터를 선택해요.</p>
+          <p className="guide-flow-note">대표 캐릭터가 이미 있다면 홈에서 <strong>새 동화 만들기</strong>를 눌러 바로 주인공을 고를 수 있어요.</p>
+        </div>
+        <GuideScreen src="/images/landing/screens/iphone_character_select.webp" alt="여러 캐릭터 모습을 보고 대표 캐릭터를 선택하는 KidStory 앱 화면" caption="동화 속 우리 아이 · 대표 캐릭터 선택" />
+      </li>
+      <li id="choose-story">
+        <div className="guide-flow-copy">
+          <span className="guide-step-number" aria-hidden="true">2</span>
+          <h3>주인공을 고르고<br />이야기 뼈대 잡기</h3>
+          <p>만든 캐릭터에서 <strong>이 캐릭터로 동화 만들기</strong>를 누르세요. 홈에서 들어왔다면 <strong>이 아이로 다음 단계</strong>를 눌러 이야기 설정을 열어요.</p>
+          <p><strong>동화 주제</strong>에는 아이가 좋아하는 것부터 넣어요. 예를 들어 ‘공룡’과 ‘숲’을 고른 뒤, <strong>이야기 길이</strong>에서 5쪽을 선택해 보세요.</p>
+          <p><strong>이야기 더 꾸미기</strong>에서는 습관, 함께할 친구나 물건, 원하는 이야기 분위기를 더할 수 있어요. 준비되면 <strong>이야기 원고 만들기</strong>를 눌러요.</p>
+          <div className="guide-example-paper">
+            <h4>‘바라는 점’에 넣어볼 문장</h4>
+            <blockquote>{storyExample}</blockquote>
+            <CopyStoryExample text={storyExample} />
+          </div>
+        </div>
+        <GuideStorySettings />
+      </li>
+      <li id="edit-manuscript">
+        <div className="guide-flow-copy">
+          <span className="guide-step-number" aria-hidden="true">3</span>
+          <h3>그림을 그리기 전에<br />제목과 문장을 직접 고치기</h3>
+          <p><strong>이야기 확인·수정</strong>에서 제목과 각 페이지를 읽어 보세요. 고치려는 문장이나 옆의 <strong>연필 버튼</strong>을 누르면 그 자리에서 수정할 수 있어요.</p>
+          <dl className="guide-edit-example">
+            <div><dt>초안</dt><dd>하린이는 무서워서 한 걸음 뒤로 물러났어요.</dd></div>
+            <div><dt>직접 고친 문장</dt><dd>하린이는 아기 공룡의 눈을 바라보고 조용히 인사했어요.</dd></div>
+          </dl>
+          <p>문장 몇 개만 바꿀 때는 직접 고치고 <strong>수정 내용 저장</strong>을 눌러요. 이야기 전체의 분위기를 바꾸고 싶으면 <strong>다시 쓰기</strong>에서 원하는 점을 AI에 요청할 수 있어요. 이전 원고가 있다면 <strong>되돌리기</strong>로 돌아갈 수 있어요.</p>
+          <p className="guide-flow-note">제목과 마지막 문장까지 마음에 들면 <strong>이 원고로 다음 단계</strong>를 누르세요. 이 단계에서는 원고 분량이 유지돼요.</p>
+        </div>
+        <GuideManuscript />
+      </li>
+      <li id="make-illustrations">
+        <div className="guide-flow-copy">
+          <span className="guide-step-number" aria-hidden="true">4</span>
+          <h3>삽화와 낭독을 고르고<br />원고를 그림책으로 만들기</h3>
+          <p>수채화 삽화로 읽는 <strong>그림책</strong>과 고화질 삽화에 음성 읽어주기가 더해지는 <strong>낭독 그림책</strong> 중 골라요.</p>
+          <p>화면에 표시된 크레딧을 확인하고 <strong>그림 만들기 시작</strong>을 눌러요. 이야기를 더 고치고 싶다면 그리기 전에 <strong>원고 다시 보기</strong>로 돌아갈 수 있어요.</p>
+          <p className="guide-flow-note">그리기 시작하면 그때 확인한 제목과 본문으로 책이 만들어져요. 앱을 나가도 작업은 계속되고, 완성되면 알림으로 알려줘요.</p>
+        </div>
+        <GuideIllustration />
+      </li>
+      <li id="read-story">
+        <div className="guide-flow-copy">
+          <span className="guide-step-number" aria-hidden="true">5</span>
+          <h3>완성된 그림책을 열고<br />아이와 함께 읽기</h3>
+          <p>완성 알림을 누르거나 <strong>내 동화</strong>에서 만든 책을 열어요. 페이지를 넘기면서 직접 고친 문장이 삽화와 어떻게 어우러졌는지 함께 읽어 보세요.</p>
+          <p className="guide-flow-note">책을 덮기 전에 “다음 이야기에서는 어디에 가보고 싶어?” 하고 물어보면 다음 동화의 주제를 정하기 좋아요.</p>
+        </div>
+        <GuideScreen src="/images/landing/screens/iphone_reader_p1.webp" alt="완성된 그림책의 삽화와 페이지 본문을 보여주는 KidStory 읽기 화면" caption="완성된 KidStory 그림책의 읽기 화면" />
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section className="guide-shell guide-cost" id="first-book-cost" aria-labelledby="guide-cost-title">
+  <header className="guide-section-heading">
+    <h2 id="guide-cost-title">첫 그림책에는<br />얼마나 필요할까요?</h2>
+    <p>캐릭터를 새로 만들고 일반 삽화로 5페이지를 만드는 경우예요. 이야기에 추가하는 참고 사진은 제외했어요.</p>
+  </header>
+  <div className="guide-receipt">
+    <dl>
+      <div><dt>캐릭터 만들기</dt><dd>{CREDIT_RATES.character} 크레딧</dd></div>
+      <div><dt>일반 그림책 · 5페이지</dt><dd>{CREDIT_RATES.normal * 5} 크레딧</dd></div>
+      <div className="guide-receipt-total"><dt>총 사용 크레딧</dt><dd>{CREDIT_RATES.character + CREDIT_RATES.normal * 5} 크레딧</dd></div>
+    </dl>
+    <p>사용량은 옵션에 따라 달라요. 만들기 전에 앱에서 확인해 주세요.</p>
+  </div>
+</section>
+
+<section className="guide-shell guide-cta" id="story-download" aria-labelledby="story-download-title">
+  <div className="guide-cta-inner">
+    <div className="guide-cta-copy">
+      <h2 id="story-download-title">오늘 밤엔<br />우리 아이 이야기를 읽어요</h2>
+      <div className="guide-store-links">
+        <AppStoreDownload><span><small>iPhone · iPad</small>App Store</span><ArrowUpRight size={17} aria-hidden="true" /></AppStoreDownload>
+        <AndroidDownload />
+      </div>
+      <p>명작 동화 무료 읽기 · 맞춤 동화 제작은 크레딧 사용</p>
+    </div>
+    <Image src="/images/landing/download-cards.webp" alt="" width={1440} height={864} sizes="(max-width: 760px) 90vw, 580px" />
+  </div>
+</section>
+
+<footer className="guide-shell guide-footer"><FooterLegal /></footer>
