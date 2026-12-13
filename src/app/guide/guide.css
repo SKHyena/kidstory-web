@@ -216,7 +216,6 @@
 .guide-store-links svg { width: 1rem; height: 1rem; flex-shrink: 0; }
 .guide-store-links small { display: block; font-size: .68rem; font-weight: 650; }
 .guide-cta-copy > p { margin-top: .85rem; color: #f0e4fa; font-size: .8rem; }
-.guide-footer { padding-block: 1.35rem 2rem; color: var(--guide-muted); font-size: .77rem; line-height: 1.75; }
 
 @media (max-width: 760px) {
   .guide-shell { width: calc(100% - 2.25rem); }

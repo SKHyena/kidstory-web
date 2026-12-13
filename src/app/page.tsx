@@ -18,7 +18,7 @@ import { CreditCalculator } from "@/components/landing/credit-calculator";
 import { AppGallery } from "@/components/landing/app-gallery";
 import { CharacterComparison } from "@/components/landing/character-comparison";
 import { AndroidDownload } from "@/components/landing/android-download";
-import { FooterLegal } from "@/components/footer-legal";
+import { SiteFooter } from "@/components/site-footer";
 import { StructuredData } from "@/components/structured-data";
 import { AppStoreDownload } from "@/components/landing/app-store-download";
 import "./landing.css";
@@ -706,27 +706,7 @@ export default function HomePage() {
           </div>
         </section>
       </main>
-      <footer className="site-footer site-container">
-        <div className="footer-top">
-          <div>
-            <Link className="wordmark" href="/">
-              KidStory<span className="brand-star">✧</span>
-            </Link>
-            <p>아이의 오늘이, 오래 간직할 이야기가 되도록.</p>
-          </div>
-          <div className="footer-links">
-            <Link href="/guide">동화 가이드</Link>
-            <Link href="/privacy">개인정보처리방침</Link>
-            <Link href="/terms">이용약관</Link>
-            <Link href="/account-deletion">계정 및 데이터 삭제</Link>
-            <a href={SUPPORT_MAILTO}>문의하기</a>
-          </div>
-        </div>
-        <div className="footer-bottom">
-          <FooterLegal />
-          <span>Made with a little imagination.</span>
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import "./guide.css";
+import { SiteFooter } from "@/components/site-footer";
 
 export default function GuideLayout({ children }: { children: ReactNode }) {
   return (
@@ -20,6 +21,7 @@ export default function GuideLayout({ children }: { children: ReactNode }) {
         </nav>
       </header>
       {children}
+      <SiteFooter />
     </div>
   );
 }

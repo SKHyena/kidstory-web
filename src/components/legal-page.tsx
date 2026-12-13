@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, FileText, ShieldCheck, UserRound } from "lucide-
 import { SUPPORT_MAILTO } from "@/lib/app-links";
 import { FooterLegal } from "@/components/footer-legal";
 import "@/app/landing.css";
+import "./site-footer.css";
 import "./legal-page.css";
 
 interface LegalPageProps {
