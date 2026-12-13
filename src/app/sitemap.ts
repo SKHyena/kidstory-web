@@ -7,12 +7,17 @@ import { guidePath, guidePosts } from "@/content/guide/posts";
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const lastModified = new Date();
+  const guides = guidePosts.flatMap((post) => post.date
+    ? [{ url: `${SITE_URL}${guidePath(post.slug)}`, lastModified: post.date }]
+    : []);
+  const guideLastModified = guides.map((entry) => entry.lastModified).sort().pop();
 
   return [
     { url: `${SITE_URL}/`, lastModified, changeFrequency: "weekly", priority: 1 },
     { url: `${SITE_URL}/privacy`, lastModified, changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE_URL}/terms`, lastModified, changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE_URL}/account-deletion`, lastModified, changeFrequency: "yearly", priority: 0.3 },
-    ...guidePosts.filter((post) => post.date).map((post) => ({ url: `${SITE_URL}${guidePath(post.slug)}`, lastModified: post.date })),
+    { url: `${SITE_URL}/guide`, lastModified: guideLastModified },
+    ...guides,
   ];
 }

@@ -96,7 +96,7 @@ export default async function GuideArticle({ params }: PageProps) {
         <Content />
       </article>
       <nav className="guide-shell guide-related" aria-label="다른 동화 가이드">
-        {guidePosts.filter((entry) => entry.slug !== post.slug).map((entry) => (
+        {guidePosts.filter((entry) => entry.date && entry.slug !== post.slug).map((entry) => (
           <Link key={entry.slug} href={guidePath(entry.slug)}><span>{entry.title}</span><ArrowRight size={18} aria-hidden="true" /></Link>
         ))}
       </nav>

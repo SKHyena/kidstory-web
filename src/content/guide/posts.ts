@@ -2,7 +2,7 @@ import PhotoStorybook, { frontmatter as photo } from "./photo-to-personalized-st
 import HabitStory, { frontmatter as habit } from "./habit-story.mdx";
 import FriendsAndObjects, { frontmatter as references } from "./friends-and-objects.mdx";
 
-export const pictureBookGuide = {
+const pictureBookGuide = {
   slug: "photo-to-personalized-storybook",
   ...photo,
   titleLines: ["아이 사진 한 장으로", "맞춤 그림책", "만드는 법"],
@@ -51,5 +51,3 @@ export const guidePosts = [
 export function guidePath(slug: string) {
   return `/guide/${slug}`;
 }
-
-export const pictureBookGuidePath = guidePath(pictureBookGuide.slug);
