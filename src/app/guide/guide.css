@@ -248,3 +248,18 @@
 .guide-copy-action { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .75rem; margin-top: .9rem; font-size: .75rem; color: var(--guide-muted); }
 .guide-copy-action button { display: inline-flex; align-items: center; gap: .4rem; padding: .48rem .7rem; border: 1px solid var(--guide-line); border-radius: .55rem; background: #f3eafa; color: #563677; font-weight: 750; cursor: pointer; }
 .guide-copy-action button:hover { background: #eadcf7; }
+
+.guide-character-compare {
+  align-self: center;
+  padding: clamp(.7rem, 2vw, 1.2rem);
+  border-radius: 1rem;
+  background: #f0e6f4;
+}
+.guide-character-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; }
+.guide-character-pair > div { overflow: hidden; border-radius: .65rem; background: #fffcf7; }
+.guide-character-pair img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; object-position: center 27%; }
+.guide-character-pair > div + div img { object-fit: contain; background: #fff6e4; }
+.guide-character-pair span { display: block; padding: .53rem .2rem; font-size: clamp(.64rem, 1.44vw, .82rem); font-weight: 750; text-align: center; }
+.guide-character-compare figcaption { margin-top: .62rem; color: var(--guide-muted); font-size: .78rem; line-height: 1.55; }
+.guide-character-app { margin-top: .9rem; }
+.guide-character-app summary { margin-bottom: .65rem; color: var(--guide-accent); font-size: .9rem; font-weight: 750; cursor: pointer; }

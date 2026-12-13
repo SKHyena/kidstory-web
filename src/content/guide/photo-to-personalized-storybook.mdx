@@ -36,11 +36,27 @@ export const storyExample = "숲에서 길을 잃은 아기 공룡이 가족을 
         <div className="guide-flow-copy">
           <span className="guide-step-number" aria-hidden="true">1</span>
           <h3>사진으로 우리 아이<br />캐릭터 만들기</h3>
-          <p>아이 상세 화면의 <strong>동화 속 우리 아이</strong>를 열어요. 사진이 아직 없다면 <strong>사진 등록하기</strong>에서 얼굴이 잘 보이는 사진을 골라 주세요.</p>
-          <p>사진 사용 안내를 확인한 다음 <strong>이 사진으로 그리기</strong>를 누르세요. 수채화 캐릭터가 완성되면 표정과 모습을 확인하고 <strong>이 모습으로 정하기</strong>로 대표 캐릭터를 선택해요.</p>
-          <p className="guide-flow-note">대표 캐릭터가 이미 있다면 홈에서 <strong>새 동화 만들기</strong>를 눌러 바로 주인공을 고를 수 있어요.</p>
+          <p>아이 상세 화면에서 <strong>동화 속 우리 아이</strong>를 열어요. 등록한 사진이 없다면 <strong>사진 등록하기</strong>를, 다른 사진을 쓰고 싶다면 <strong>다른 사진으로 바꾸기</strong>를 눌러요.</p>
+          <p>얼굴과 머리 모양이 잘 보이는 사진 한 장을 골라 보세요. 사진 사용 안내를 확인한 뒤 <strong>이 사진으로 그리기</strong>를 누르면 사진을 참고해 따뜻한 수채화 캐릭터를 만들어요.</p>
+          <p>완성된 정면 그림과 표정을 살펴보고 <strong>이 모습으로 정하기</strong>를 눌러요. 이때 고른 캐릭터가 다음 동화부터 주인공으로 나와요. 바로 만들고 싶다면 <strong>이 캐릭터로 동화 만들기</strong>를 누르면 됩니다.</p>
+          <details className="guide-character-app">
+            <summary>앱에서 대표 캐릭터를 고르는 화면</summary>
+            <GuideScreen src="/images/landing/screens/iphone_character_select.webp" alt="여러 캐릭터 모습을 보고 대표 캐릭터를 선택하는 KidStory 앱 화면" caption="동화 속 우리 아이 · 대표 캐릭터 선택" />
+          </details>
         </div>
-        <GuideScreen src="/images/landing/screens/iphone_character_select.webp" alt="여러 캐릭터 모습을 보고 대표 캐릭터를 선택하는 KidStory 앱 화면" caption="동화 속 우리 아이 · 대표 캐릭터 선택" />
+        <figure className="guide-character-compare">
+          <div className="guide-character-pair">
+            <div>
+              <Image src="/images/landing/harin-photo-example-v3.webp" alt="보라색 티셔츠를 입은 아이의 실사 스타일 예시 사진" width={1000} height={1333} sizes="(max-width: 760px) 44vw, 240px" />
+              <span>등록할 사진 예시</span>
+            </div>
+            <div>
+              <Image src="/images/landing/jieun-character.webp" alt="같은 머리 모양과 보라색 티셔츠를 담은 수채화 캐릭터 예시" width={1024} height={1536} sizes="(max-width: 760px) 44vw, 240px" />
+              <span>완성된 수채화 캐릭터</span>
+            </div>
+          </div>
+          <figcaption>왼쪽은 AI로 만든 실사 스타일 예시 사진이에요. 오른쪽은 그 사진을 바탕으로 만든 캐릭터 예시입니다.</figcaption>
+        </figure>
       </li>
       <li id="choose-story">
         <div className="guide-flow-copy">
