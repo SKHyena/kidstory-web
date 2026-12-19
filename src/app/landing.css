@@ -3111,3 +3111,141 @@ button[aria-pressed="true"] > .choice-check {
   .store-link { justify-content: center; }
   .gallery-scenes button svg { display: none; }
 }
+
+/* 02 / 우리 아이의 그림체 */
+.style-feature {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 85px;
+  align-items: center;
+  border-top: 1px solid var(--line);
+  margin-top: 85px;
+  padding-top: 70px;
+}
+.style-showcase {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+}
+.style-stage {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 0 0;
+  background: radial-gradient(ellipse at 50% 44%, #e7dcefaa, #efe5ed45 52%, transparent 72%);
+}
+.style-book {
+  width: min(340px, 72%);
+  transform: perspective(900px) rotateY(-8deg) rotate(2deg);
+}
+.landing .style-book > img {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.7s ease;
+}
+.landing .style-book > img:first-child { position: relative; }
+.landing .style-book > img.is-active { opacity: 1; z-index: 1; }
+.style-book-label {
+  position: absolute;
+  top: 14px;
+  right: -18px;
+  z-index: 4;
+  padding: 7px 15px;
+  border: 1px solid #ffffffc9;
+  border-radius: 50px;
+  color: #7d608e;
+  background: #fffaf1e6;
+  box-shadow: 0 5px 18px #68477918;
+  font-family: KidStoryGaegu, sans-serif;
+  font-weight: 700;
+  font-size: 19px;
+}
+.style-stage-note {
+  margin-top: 26px;
+  font-family: KidStoryGaegu, sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: #8c7799;
+}
+.style-sparkle { position: absolute; z-index: 3; }
+.style-sparkle-one {
+  --sparkle-size: 58px;
+  --sparkle-duration: 5s;
+  --sparkle-delay: -1.2s;
+  background-image: url("/images/landing/star-five.webp");
+  top: 4px;
+  left: 8%;
+}
+.style-sparkle-two {
+  --sparkle-size: 40px;
+  --sparkle-duration: 4.4s;
+  --sparkle-delay: -2.8s;
+  background-image: url("/images/landing/star-eight.webp");
+  bottom: 70px;
+  right: 9%;
+}
+.style-picker {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.style-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  color: var(--muted);
+}
+.style-chip-thumb {
+  display: block;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid transparent;
+  box-shadow: 0 0 0 1px var(--line);
+  transition: border-color 0.2s, transform 0.2s;
+}
+.style-chip-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+.style-chip:hover .style-chip-thumb { transform: translateY(-2px); }
+.style-chip[aria-pressed="true"] { color: var(--purple); font-weight: 700; }
+.style-chip[aria-pressed="true"] .style-chip-thumb { border-color: var(--purple); box-shadow: 0 4px 12px #6b539d30; }
+.style-chip:focus-visible { outline: none; }
+.style-chip:focus-visible .style-chip-thumb { outline: 2px solid var(--purple); outline-offset: 3px; }
+
+@media (max-width: 1024px) {
+  .style-feature { grid-template-columns: 1fr; gap: 34px; margin-top: 56px; padding-top: 44px; }
+  .style-feature .check-list { display: none; }
+}
+@media (max-width: 760px) {
+  .style-book { width: 64%; }
+  .style-book-label { right: -10px; font-size: 16px; padding: 6px 12px; }
+  .style-stage-note { font-size: 17px; margin-top: 20px; }
+  .style-picker { gap: 8px; }
+  .style-chip-thumb { width: 48px; height: 48px; }
+  .style-chip { font-size: 11px; }
+  /* 01 블록과 달리 위에 섹션 제목이 없으므로 라벨·제목을 보인다. */
+  .style-feature .chapter-label { display: block; }
+  .style-feature .feature-copy h3 { display: block; margin-bottom: 14px; }
+  .chapter-strip span:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing .style-book > img { transition: none; }
+}

@@ -8,6 +8,7 @@ import {
   ChevronDown,
   Heart,
   Moon,
+  Palette,
   Sparkles,
   Tablet,
   Volume2,
@@ -16,6 +17,7 @@ import { APP_STORE_URL, SUPPORT_MAILTO } from "@/lib/app-links";
 import { CREDIT_PRODUCTS } from "@/lib/pricing";
 import { CreditCalculator } from "@/components/landing/credit-calculator";
 import { AppGallery } from "@/components/landing/app-gallery";
+import { ArtStyleShowcase } from "@/components/landing/art-style-showcase";
 import { CharacterComparison } from "@/components/landing/character-comparison";
 import { AndroidDownload } from "@/components/landing/android-download";
 import { SiteFooter } from "@/components/site-footer";
@@ -63,6 +65,11 @@ const faqs = [
     question: "무료로 이용할 수 있나요?",
     answer:
       "명작 동화는 무료로 읽을 수 있어요. 우리 아이의 캐릭터와 맞춤 동화를 만드는 데에는 크레딧이 필요하며, 가입 시 무료 크레딧은 지급되지 않아요. 처음이라면 계정당 한 번 구매할 수 있는 200크레딧 시작 팩으로 만나 보세요.",
+  },
+  {
+    question: "그림체는 어떤 걸 고를 수 있나요?",
+    answer:
+      "수채화, 미니미, 3D, 애니메이션, 웹툰 다섯 가지 중에서 골라요. 그림체는 캐릭터의 모습을 만들 때 정하고, 그 모습으로 만드는 동화의 모든 장면과 함께 나오는 친구들까지 같은 그림체로 그려져요. 모습을 하나 더 만들면 다른 그림체로도 만날 수 있어요.",
   },
   {
     question: "월 구독을 해야 동화를 만들 수 있나요?",
@@ -217,6 +224,9 @@ export default function HomePage() {
               <Sparkles size={18} /> 나를 닮은 캐릭터
             </span>
             <span>
+              <Palette size={18} /> 그림체 5가지
+            </span>
+            <span>
               <BookOpen size={18} /> 5–8페이지 맞춤 그림책
             </span>
             <span>
@@ -284,7 +294,7 @@ export default function HomePage() {
               </h3>
               <p>
                 <ResponsiveCopy compact={<>사진 한 장으로 동화 속 주인공이 돼요.<br />표정도, 좋아하는 옷도 우리 아이답게.</>}>
-                  사진으로 만든 수채화 캐릭터가 이야기의 주인공이 돼요. 마음에
+                  사진으로 만든 캐릭터가 이야기의 주인공이 돼요. 마음에
                   드는 모습을 고르고, 좋아하는 옷도 입혀 주세요.
                 </ResponsiveCopy>
               </p>
@@ -304,9 +314,34 @@ export default function HomePage() {
               </a>
             </div>
           </div>
+          <div className="style-feature">
+            <div className="feature-copy">
+              <span className="chapter-label">02 / 우리 아이의 그림체</span>
+              <h3>
+                같은 우리 아이,
+                <br />
+                다섯 가지 그림으로.
+              </h3>
+              <p>
+                <ResponsiveCopy compact={<>수채화부터 웹툰까지,<br />아이가 좋아하는 그림체로 그려요.</>}>
+                  포근한 수채화부터 동글동글한 미니미, 3D, 애니메이션, 웹툰까지.
+                  아이가 가장 좋아하는 그림으로 주인공을 그려 보세요.
+                </ResponsiveCopy>
+              </p>
+              <ul className="check-list">
+                <li>
+                  <Check /> 캐릭터를 만들 때 다섯 가지 그림체 중 선택
+                </li>
+                <li>
+                  <Check /> 동화 속 모든 장면이 고른 그림체 그대로
+                </li>
+              </ul>
+            </div>
+            <ArtStyleShowcase />
+          </div>
           <div className="story-process">
             <div>
-              <span className="chapter-label">02 / 우리 가족의 이야기</span>
+              <span className="chapter-label">03 / 우리 가족의 이야기</span>
               <h3>
                 좋아하는 것에,
                 <br />
