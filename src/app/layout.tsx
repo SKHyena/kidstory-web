@@ -4,10 +4,7 @@ import { GeistMono } from "geist/font/mono";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 
-/** GA4 측정 ID. 공개 값이라 코드에 두어도 무방하다(HTML에 그대로 노출된다). */
-const GA_MEASUREMENT_ID = "G-PXF93TZ391";
-
-import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/lib/site";
+import { GA_MEASUREMENT_ID, SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
