@@ -64,7 +64,7 @@ const faqs = [
   {
     question: "무료로 이용할 수 있나요?",
     answer:
-      "명작 동화는 무료로 읽을 수 있어요. 우리 아이의 캐릭터와 맞춤 동화를 만드는 데에는 크레딧이 필요하며, 가입 시 무료 크레딧은 지급되지 않아요. 처음이라면 계정당 한 번 구매할 수 있는 200크레딧 시작 팩으로 만나 보세요.",
+      "명작 동화는 무료로 읽을 수 있어요. 우리 아이의 첫 캐릭터도 무료로 만들 수 있어요. 맞춤 동화와 추가 캐릭터를 만드는 데에는 크레딧이 필요하며, 가입 시 무료 크레딧은 지급되지 않아요. 처음이라면 계정당 한 번 구매할 수 있는 250크레딧 시작 팩으로 만나 보세요.",
   },
   {
     question: "그림체는 어떤 걸 고를 수 있나요?",
@@ -558,17 +558,17 @@ export default function HomePage() {
                 1,900<span>원 · 계정당 1회</span>
               </div>
               <div className="plan-credits">
-                200 <span>크레딧</span>
+                250 <span>크레딧</span>
               </div>
               <ul className="check-list">
                 <li>
-                  <Check /> 캐릭터 1회 만들기 · 40크레딧
+                  <Check /> 첫 캐릭터 만들기는 무료
                 </li>
                 <li>
-                  <Check /> 일반 5페이지 동화 1편 · 150크레딧
+                  <Check /> 일반 동화 1편, 최대 8페이지 · 240크레딧
                 </li>
                 <li>
-                  <Check /> 추가 사진 없이 시작하면 10크레딧이 남아요
+                  <Check /> 또는 낭독이 있는 프리미엄 5페이지 1편 · 250크레딧
                 </li>
               </ul>
               <a href="#download" className="button button-outline">
