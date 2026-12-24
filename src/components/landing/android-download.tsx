@@ -1,13 +1,20 @@
 "use client";
 
-import { PLAY_STORE_URL } from "@/lib/app-links";
+import { useEffect, useState } from "react";
+import { playStoreUrl } from "@/lib/app-links";
 import { trackAppDownload } from "@/lib/analytics";
 
+/** 광고로 온 방문이면 그 utm을, 아니면 homepage를 유입 경로로 넘긴다. */
+const SOURCE = "homepage";
+
 export function AndroidDownload() {
+  const [href, setHref] = useState(() => playStoreUrl(new URLSearchParams(), SOURCE));
+  useEffect(() => setHref(playStoreUrl(new URLSearchParams(window.location.search), SOURCE)), []);
+
   return (
     <a
       className="store-link"
-      href={PLAY_STORE_URL}
+      href={href}
       target="_blank"
       rel="noopener noreferrer"
       onClick={() => trackAppDownload("android")}

@@ -1,6 +1,6 @@
 import { type NextRequest } from "next/server";
 
-import { APP_STORE_URL, PLAY_STORE_URL } from "@/lib/app-links";
+import { APP_STORE_URL, PLAY_STORE_URL, playStoreUrl, UTM_KEYS } from "@/lib/app-links";
 import { GA_MEASUREMENT_ID } from "@/lib/site";
 
 /**
@@ -18,27 +18,15 @@ import { GA_MEASUREMENT_ID } from "@/lib/site";
  * utm_* 를 읽어 채널별 도착 수를 남기고, store_redirect 이벤트 전송이 끝나면
  * (최대 1.2초) 스토어로 넘긴다.
  *
- * - android: 받은 utm_* 값을 Play `referrer`에 담아 넘긴다. 설치 후
- *   Firebase Analytics가 Play Install Referrer로 캠페인을 읽는다.
+ * - android: 받은 utm_* 값을 Play `referrer`에 담아 넘긴다. 설치 후 앱이
+ *   Play Install Referrer로 읽어 가입 경로로 저장한다(서버 docs/signup-source.md).
  * - ios: App Store는 provider token 없이는 캠페인을 붙일 수 없어 그대로 넘긴다.
  */
-
-const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
 
 /** GA 전송을 기다리는 최대 시간. 광고 차단기 등으로 gtag가 안 뜰 때의 안전장치다. */
 const REDIRECT_FALLBACK_MS = 1200;
 
 type Store = "android" | "ios";
-
-function playUrl(params: URLSearchParams): string {
-  const referrer = new URLSearchParams();
-  for (const key of UTM_KEYS) {
-    const value = params.get(key);
-    if (value) referrer.set(key, value);
-  }
-  const ref = referrer.toString();
-  return ref ? `${PLAY_STORE_URL}&referrer=${encodeURIComponent(ref)}` : PLAY_STORE_URL;
-}
 
 /** PC 방문자는 utm을 유지한 채 홈페이지로 보낸다. */
 function homeUrl(request: NextRequest): string {
@@ -135,7 +123,7 @@ export async function GET(
 ) {
   const { platform } = await params;
   const targets = {
-    android: playUrl(request.nextUrl.searchParams),
+    android: playStoreUrl(request.nextUrl.searchParams),
     ios: APP_STORE_URL || PLAY_STORE_URL,
     home: homeUrl(request),
   };

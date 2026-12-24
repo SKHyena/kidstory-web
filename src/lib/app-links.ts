@@ -11,6 +11,24 @@ export const ANDROID_PACKAGE = "com.skhyena.kidstory";
 /** Google Play 스토어 링크. 패키지명으로 확정되는 주소라 별도 설정이 필요 없다. */
 export const PLAY_STORE_URL = `https://play.google.com/store/apps/details?id=${ANDROID_PACKAGE}`;
 
+/** 광고·링크에서 넘어온 유입 정보로 이어서 넘기는 값. */
+export const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+
+/**
+ * 유입 정보(utm_*)를 `referrer`에 담은 Play 스토어 주소.
+ * 앱이 설치 후 Play Install Referrer로 읽어 가입 경로로 저장한다.
+ */
+export function playStoreUrl(params: URLSearchParams, fallbackSource?: string): string {
+  const referrer = new URLSearchParams();
+  for (const key of UTM_KEYS) {
+    const value = params.get(key);
+    if (value) referrer.set(key, value);
+  }
+  if (!referrer.has("utm_source") && fallbackSource) referrer.set("utm_source", fallbackSource);
+  const ref = referrer.toString();
+  return ref ? `${PLAY_STORE_URL}&referrer=${encodeURIComponent(ref)}` : PLAY_STORE_URL;
+}
+
 /** App Store Connect 앱 ID. 2026-10-11 한국 App Store 공개 페이지 확인. */
 export const APP_STORE_ID = "6793575326";
 
