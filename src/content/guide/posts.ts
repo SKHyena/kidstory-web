@@ -2,6 +2,8 @@ import PhotoStorybook, { frontmatter as photo } from "./photo-to-personalized-st
 import HabitStory, { frontmatter as habit } from "./habit-story.mdx";
 import FriendsAndObjects, { frontmatter as references } from "./friends-and-objects.mdx";
 
+import BedtimeQuestions, { frontmatter as bedtime } from "./bedtime-questions.mdx";
+
 const pictureBookGuide = {
   slug: "photo-to-personalized-storybook",
   ...photo,
@@ -19,6 +21,18 @@ const pictureBookGuide = {
 };
 
 export const guidePosts = [
+  {
+    slug: "bedtime-questions",
+    ...bedtime,
+    titleLines: ["아이 잠자리 동화 읽어주기,", "대화를 시작하는", "질문 5가지"],
+    lead: "오늘 밤엔 아이가 오래 바라보는 그림에서 잠깐 멈춰 보세요. “여기서 뭐가 제일 마음에 들어?” 한마디면 충분해요. 아이가 손가락으로 짚어 주면 그곳을 함께 바라봐 주세요.",
+    actionLabel: "질문 5가지 보기",
+    image: "/images/guide/reference-rabbit-story.webp",
+    imageAlt: "보라색 목도리를 두른 토끼 인형을 안고 정원으로 가는 아이",
+    imageCaption: "토끼와 함께 떠나는 그림책 속 모험",
+    source: null,
+    Content: BedtimeQuestions,
+  },
   pictureBookGuide,
   {
     slug: "habit-story",
