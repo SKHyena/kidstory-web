@@ -17,7 +17,7 @@ export function FeatureWalkthrough({ title, description, links, children }: {
           <h2 id="guide-steps-title">{title}</h2>
           <p>{description}</p>
         </header>
-        <nav className="guide-flow-nav" aria-label="동화 만드는 순서">
+        <nav className="guide-flow-nav" aria-labelledby="guide-steps-title">
           {links.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
         </nav>
         <ol className="guide-flow">{children}</ol>

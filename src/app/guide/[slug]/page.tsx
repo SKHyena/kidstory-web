@@ -74,7 +74,7 @@ export default async function GuideArticle({ params }: PageProps) {
             <p>{post.lead}</p>
             {post.date && <div className="guide-byline">{post.author} · <time dateTime={post.date}>{post.date.replaceAll("-", ".")}</time></div>}
             <a className="guide-button" href="#making-a-book">
-              만드는 순서 보기 <ArrowDown size={17} aria-hidden="true" />
+              {"actionLabel" in post ? post.actionLabel : "만드는 순서 보기"} <ArrowDown size={17} aria-hidden="true" />
             </a>
           </div>
           <figure className={post.source ? "guide-feature" : "guide-feature guide-feature--standalone"}>
