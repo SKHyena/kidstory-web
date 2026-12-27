@@ -21,6 +21,11 @@ const documents = [
   { href: "/account-deletion", label: "계정·데이터 삭제", icon: UserRound },
 ] as const;
 
+/** 본문 맨 위의 개정 안내. 첫 section은 legal-page.css가 상자로 그린다. */
+export function LegalNotice({ children }: { children: React.ReactNode }) {
+  return <section>{children}</section>;
+}
+
 /** Shared brand shell; policy text and effective dates remain in each page. */
 export function LegalPage({ title, effectiveDate, updatedDate, current, children }: LegalPageProps) {
   return (
