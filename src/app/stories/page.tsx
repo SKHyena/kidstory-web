@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Headphones, Sparkles } from "lucide-react";
 import { AppLink } from "@/components/app-link";
+import { PhotoToStyles } from "@/components/landing/photo-to-styles";
 import { SiteFooter } from "@/components/site-footer";
 import { classicPath, getClassics } from "@/lib/classics";
 import "../landing.css";
@@ -109,7 +110,7 @@ export default async function StoriesPage() {
           )}
         </section>
 
-        {/* 랜딩의 내려받기 구역과 같은 수채화 붓자국·그림 카드 위에, 맞춤 동화로 이어지는 안내를 둔다. */}
+        {/* 랜딩 내려받기 구역의 수채화 붓자국 위에, 사진 한 장이 여러 그림체로 바뀌는 모습과 맞춤 동화 안내를 둔다. */}
         <section className="download-section stories-next" aria-labelledby="stories-next-title">
           <div className="download-watercolor" aria-hidden="true" />
           <div className="site-container download-inner">
@@ -128,13 +129,7 @@ export default async function StoriesPage() {
               <span className="download-note">명작 동화 무료 · 맞춤 동화 제작 인앱결제</span>
             </div>
             <div className="download-art">
-              <Image
-                src="/images/landing/download-cards.webp"
-                alt="파스텔 붓자국을 따라 우리 아이의 캐릭터에서 동화 장면으로 이어지는 그림 카드"
-                width={1440}
-                height={864}
-                sizes="(max-width: 760px) calc(100vw - 12px), (max-width: 1024px) 60vw, 760px"
-              />
+              <PhotoToStyles />
             </div>
           </div>
         </section>

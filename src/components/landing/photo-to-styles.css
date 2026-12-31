@@ -1,0 +1,265 @@
+/*
+ * 사진 한 장 → 여러 그림체. 랜딩의 종이색·보라 위에서, 장식 테두리 없이 흰 여백만 두른 카드 두 장을 둔다.
+ * 그림에 거는 규칙은 `.download-art img`(랜딩) 보다 앞서도록 `.photo-styles` 를 붙여 쓴다.
+ */
+.photo-styles {
+  --morph-wipe: 1050ms;
+  --morph-ease: cubic-bezier(0.6, 0.02, 0.3, 1);
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  gap: clamp(14px, 3vw, 36px);
+  padding-block: 12px 8px;
+}
+.morph {
+  position: relative;
+  flex: 0 1 270px;
+  min-width: 0;
+  margin: 0;
+}
+.morph--doyun {
+  rotate: -3deg;
+}
+.morph--harin {
+  margin-top: clamp(20px, 4vw, 44px);
+  rotate: 2.5deg;
+}
+/* 뒤에 한 장 더 포개진 종이: 그림이 여러 장이라는 느낌만 준다. */
+.morph::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  aspect-ratio: 4 / 5;
+  border-radius: clamp(18px, 2.4vw, 26px);
+  background: #fffaf0;
+  box-shadow: 0 10px 22px -12px #4a356a59;
+  rotate: 4.5deg;
+  translate: 5px 3px;
+}
+.morph--harin::before {
+  rotate: -4deg;
+  translate: -5px 3px;
+}
+.morph-card {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: clamp(4px, 0.6vw, 7px) solid #fffdf8;
+  border-radius: clamp(18px, 2.4vw, 26px);
+  background: #fdf6e7;
+  box-shadow:
+    0 26px 44px -22px #4a356a73,
+    0 4px 12px #4a356a1f;
+}
+.photo-styles .morph-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  visibility: hidden;
+}
+.photo-styles .morph-layer[data-state="shown"],
+.photo-styles .morph-layer[data-state="under"] {
+  visibility: visible;
+}
+/* 새 그림은 위에 얹혀, 왼쪽에서 오른쪽으로 비스듬히 드러난다. */
+.photo-styles .morph-layer[data-state="in"] {
+  z-index: 1;
+  visibility: visible;
+  animation: morph-wipe var(--morph-wipe) var(--morph-ease) both;
+}
+@keyframes morph-wipe {
+  from { clip-path: polygon(0 0, 0% 0, -28% 100%, 0 100%); }
+  to { clip-path: polygon(0 0, 128% 0, 100% 100%, 0 100%); }
+}
+.morph-seam {
+  position: absolute;
+  z-index: 2;
+  top: -10%;
+  left: -22%;
+  width: 16%;
+  height: 120%;
+  background: linear-gradient(90deg, #fff0, #ffffffb8 40%, #fff3c9 50%, #ffffffb8 60%, #fff0);
+  filter: blur(1.5px);
+  pointer-events: none;
+  transform: skewX(-12.6deg);
+  animation: morph-seam var(--morph-wipe) var(--morph-ease) both;
+}
+@keyframes morph-seam {
+  from { left: -22%; opacity: 1; }
+  90% { opacity: 1; }
+  to { left: 106%; opacity: 0; }
+}
+
+/* 동작 줄이기: 사진 반·그림 반으로 세워 두고 그림 쪽만 천천히 바꾼다. */
+.photo-styles .morph-layer[data-state="half"],
+.photo-styles .morph-layer[data-state="half-in"],
+.photo-styles .morph-layer[data-state="half-under"] {
+  z-index: 1;
+  visibility: visible;
+  clip-path: polygon(57% 0, 100% 0, 100% 100%, 43% 100%);
+}
+.photo-styles .morph-layer[data-state="half-in"] {
+  z-index: 2;
+  animation: morph-fade 0.7s ease both;
+}
+@keyframes morph-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.morph-split {
+  position: absolute;
+  z-index: 3;
+  top: -2%;
+  left: 50%;
+  width: 3px;
+  height: 104%;
+  margin-left: -1.5px;
+  background: #fffdf8;
+  box-shadow: 0 0 10px #4a356a40;
+  pointer-events: none;
+  transform: skewX(-6.39deg);
+}
+.morph-split-mark {
+  position: absolute;
+  z-index: 3;
+  top: 76%;
+  left: 46.4%;
+  display: grid;
+  place-items: center;
+  width: clamp(26px, 3.4vw, 34px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fffdf8;
+  box-shadow: 0 4px 12px #4a356a40;
+  color: #7559a6;
+  translate: -50% -50%;
+  pointer-events: none;
+}
+
+/* 지금 보이는 것이 사진인지, 어느 그림체인지 */
+.morph-chip {
+  position: absolute;
+  z-index: 4;
+  top: 10px;
+  left: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 11px 6px 9px;
+  border-radius: 50px;
+  background: linear-gradient(120deg, #8264ac, #5c4088);
+  box-shadow: 0 4px 10px #4a356a33;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  animation: morph-fade 0.45s ease both;
+}
+.morph-chip.is-photo {
+  background: #fffdf8f2;
+  color: #4a3a66;
+}
+.morph-chip--end {
+  top: auto;
+  right: 10px;
+  bottom: 10px;
+  left: auto;
+}
+
+/* 아래 작은 그림들: 사진 › 그림체들. 누르면 그 그림을 바로 본다. */
+.morph-strip {
+  --thumb: clamp(25px, 6.8vw, 42px);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(4px, 0.8vw, 8px);
+  margin-top: clamp(12px, 1.8vw, 18px);
+}
+.morph-thumb {
+  display: block;
+  flex: 0 0 var(--thumb);
+  width: var(--thumb);
+  aspect-ratio: 1;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid #fffdf8;
+  border-radius: 30%;
+  background: #fdf6e7;
+  box-shadow: 0 3px 8px #4a356a26;
+  cursor: pointer;
+  opacity: 0.78;
+  transition: opacity 0.25s, scale 0.25s, translate 0.25s, box-shadow 0.25s;
+}
+.photo-styles .morph-thumb img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+.morph-thumb:hover {
+  opacity: 1;
+  translate: 0 -2px;
+}
+.morph-thumb:focus-visible {
+  outline: 2px solid #6b539d;
+  outline-offset: 2px;
+}
+.morph-thumb.is-on {
+  box-shadow: 0 0 0 2px #7d5fb0, 0 5px 12px #4a356a40;
+  opacity: 1;
+  scale: 1.08;
+}
+.morph-arrow {
+  flex: none;
+  color: #8f7bb3;
+}
+
+.photo-styles-star {
+  position: absolute;
+  z-index: 1;
+}
+.photo-styles-star-one {
+  --sparkle-size: clamp(28px, 4.2vw, 50px);
+  top: -5%;
+  left: 45%;
+}
+.photo-styles-star-two {
+  --sparkle-size: clamp(18px, 2.8vw, 32px);
+  --sparkle-delay: -2.4s;
+  right: 0;
+  bottom: 26%;
+}
+
+@media (max-width: 760px) {
+  .photo-styles {
+    padding-block: 4px 6px;
+  }
+  .morph {
+    flex-basis: 46%;
+  }
+  .morph-chip {
+    top: 7px;
+    left: 7px;
+    padding: 5px 9px 5px 7px;
+    font-size: 11px;
+  }
+  .morph-chip--end {
+    top: auto;
+    right: 7px;
+    bottom: 7px;
+    left: auto;
+  }
+  .morph-arrow {
+    width: 10px;
+    height: 10px;
+  }
+  .photo-styles-star-two {
+    display: none;
+  }
+}

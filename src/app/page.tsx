@@ -23,6 +23,7 @@ import { AndroidDownload } from "@/components/landing/android-download";
 import { SiteFooter } from "@/components/site-footer";
 import { StructuredData } from "@/components/structured-data";
 import { AppStoreDownload } from "@/components/landing/app-store-download";
+import { PhotoToStyles } from "@/components/landing/photo-to-styles";
 import "./landing.css";
 
 // Keep the desktop copy intact; compact screens get a shorter reading rhythm.
@@ -741,13 +742,7 @@ export default function HomePage() {
               </span>
             </div>
             <div className="download-art">
-              <Image
-                src="/images/landing/download-cards.webp"
-                alt="파스텔 붓자국을 따라 우리 아이의 캐릭터에서 동화 장면으로 이어지는 그림 카드"
-                width={1440}
-                height={864}
-                sizes="(max-width: 760px) calc(100vw - 12px), (max-width: 1024px) 60vw, 760px"
-              />
+              <PhotoToStyles />
             </div>
           </div>
         </section>
