@@ -14,6 +14,7 @@ export function SiteFooter() {
           <p>아이의 오늘이, 오래 간직할 이야기가 되도록.</p>
         </div>
         <nav className="footer-links" aria-label="하단 메뉴">
+          <Link href="/stories">명작 동화</Link>
           <Link href="/guide">동화 가이드</Link>
           <Link href="/privacy">개인정보처리방침</Link>
           <Link href="/terms">이용약관</Link>

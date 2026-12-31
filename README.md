@@ -42,6 +42,9 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 - `src/components/landing`: 앱 화면 갤러리, 크레딧 계산기, 사진 비교, 스토어 버튼 등 상호작용 컴포넌트.
 - `src/lib/pricing.ts`: 단건 상품 표시값과 계산 단가. 실제 판매 가격/구매 가능 여부는 인앱 스토어를 따름.
 - `src/lib/app-links.ts`: App Store, Google Play, 고객 지원 링크.
+- `/stories`: 명작 동화 서재. `/stories/{id}`: 명작 읽기 화면(앱 읽기 화면과 같은 구성·동작).
+- `src/lib/classics.ts`: 명작 데이터. 서버의 공개 조회 `GET /public/classics`, `/public/classics/{id}`(로그인 없음)를 서버 컴포넌트에서 부르고 10분마다 다시 받는다. 로컬에서 다른 서버를 쓰려면 `KIDSTORY_API_URL`.
+- `src/components/reader`: 읽기 화면. `turn-geometry.ts`·`turn-engine.ts`는 앱의 책장 넘김(평면 접힘)을 옮긴 것이고, `reader-controller.ts`가 문단 넘김과 낭독 자동 넘김을 맡는다.
 
 ### GA4 앱 다운로드 버튼 이벤트
 
@@ -57,6 +60,19 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 GA4 실시간 보고서와 이벤트 보고서에서 이벤트 이름으로 구분할 수 있습니다.
 파라미터별 일반 보고서가 필요하면 `app_platform`, `button_location`을 이벤트 범위 맞춤 측정기준으로 등록합니다.
 Android 출시 후에는 준비 중 이벤트를 실제 스토어 이동 이벤트로 변경해야 합니다.
+
+### GA4 명작 읽기 이벤트
+
+`/stories/{id}` 읽기 화면에서 보냅니다(`src/lib/analytics.ts`의 `trackClassic`). 파라미터는 모두 `classic_id`, `classic_title`입니다.
+
+| 이벤트 | 발생 시점 |
+| --- | --- |
+| `classic_story_open` | 읽기 화면에 들어옴 |
+| `classic_story_listen` | 낭독을 처음 재생함 |
+| `classic_story_complete` | 다 읽은 화면에 닿음 |
+| `classic_story_cta_click` | 다 읽은 화면에서 "우리 아이 이야기로 만들기"를 누름 |
+
+앱으로 보내는 버튼은 휴대전화·태블릿에서 `/go/app?utm_source=homepage&utm_medium=classic_story&utm_content=classic_{id}`(서재 하단 배너는 `classics_library`)로 가므로, 스토어 이동은 기존 `store_redirect` 이벤트의 utm 값으로 구분됩니다.
 
 ### 자료와 정책 근거
 

@@ -1,0 +1,208 @@
+/*
+ * 명작 동화 서재(/stories). 색·헤더·버튼·책 표지·내려받기 구역은 랜딩(landing.css)의 것을 그대로 쓰고,
+ * 여기에는 서재에만 필요한 배치만 둔다.
+ */
+.stories .nav-links a[aria-current="page"] {
+  color: var(--purple);
+  background: #ffffffd9;
+  box-shadow: 0 2px 8px #5b427510;
+}
+
+.stories-library {
+  position: relative;
+  isolation: isolate;
+  padding-block: 56px 128px;
+}
+/* 랜딩 첫 화면과 같은 은은한 라일락·크림 번짐 */
+.stories-library::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  top: -102px;
+  left: 50%;
+  width: 100vw;
+  height: 620px;
+  background:
+    radial-gradient(ellipse at 83% 40%, #e8d9f16b, transparent 48%),
+    radial-gradient(ellipse at 30% 95%, #fae6b54d, transparent 48%);
+  /* 아래 끝에서 잘린 자국이 보이지 않게 서서히 걷힌다. */
+  -webkit-mask-image: linear-gradient(#000 55%, transparent);
+  mask-image: linear-gradient(#000 55%, transparent);
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+.stories-heading h1 {
+  font-size: clamp(32px, 3.8vw, 48px);
+  font-weight: 750;
+  line-height: 1.32;
+  letter-spacing: -2px;
+}
+.landing .stories-heading > p {
+  margin-top: 22px;
+  font-family: KidStoryGaegu, "Apple SD Gothic Neo", sans-serif;
+  font-size: clamp(20px, 1.85vw, 24px);
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: -0.3px;
+}
+
+.stories-shelf {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 56px 34px;
+  margin: 64px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.stories-book {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  color: inherit;
+}
+/* 랜딩 명작 구역처럼 책마다 기울기를 살짝 번갈아 둔다. 올리면 바로 서며 떠오른다. */
+.stories-book .book-cover {
+  display: block;
+  margin-right: 5px;
+  rotate: -1.6deg;
+  transition: rotate 0.25s ease, translate 0.25s ease;
+}
+.stories-shelf li:nth-child(even) .book-cover {
+  rotate: 1.6deg;
+}
+.stories-book:hover .book-cover,
+.stories-book:focus-visible .book-cover {
+  rotate: 0deg;
+  translate: 0 -8px;
+}
+/* 표지 오른쪽 아래 배지: 장수와 낭독 여부 */
+.stories-badges {
+  position: absolute;
+  z-index: 1;
+  right: 8px;
+  bottom: 8px;
+  display: flex;
+  gap: 4px;
+}
+.stories-badges > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px 8px;
+  border-radius: 50px;
+  background: #302a3db8;
+  color: #fff3d4;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+.stories-book-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.stories-book-kind {
+  color: var(--purple);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+}
+.stories-book-copy strong {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.7px;
+}
+.stories-book:hover strong {
+  color: var(--purple);
+}
+.stories-book-summary {
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+.stories-book-origin {
+  margin-top: 2px;
+  color: #918099;
+  font-size: 11px;
+  line-height: 1.6;
+}
+.landing .stories-empty {
+  margin-top: 64px;
+}
+
+/* 내려받기 구역을 빌려 쓴 안내: 스토어 버튼 대신 랜딩의 기본 버튼 하나를 둔다. */
+.stories-next .eyebrow {
+  margin-bottom: 18px;
+}
+.stories-next .button-primary {
+  margin-top: 27px;
+}
+
+@media (max-width: 1024px) {
+  .stories-library {
+    padding-block: 44px 88px;
+  }
+  .stories-shelf {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 48px 30px;
+    margin-top: 52px;
+  }
+}
+
+@media (max-width: 760px) {
+  .stories-library {
+    padding-block: 28px 64px;
+  }
+  .stories-library::before {
+    top: -82px;
+    height: 460px;
+  }
+  .stories-heading h1 {
+    font-size: clamp(27px, 7.4vw, 33px);
+    letter-spacing: -1.4px;
+  }
+  .landing .stories-heading > p {
+    margin-top: 16px;
+    font-size: 18px;
+  }
+  .stories-shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 40px 20px;
+    margin-top: 40px;
+  }
+  .stories-book {
+    gap: 18px;
+  }
+  .stories-badges {
+    right: 6px;
+    bottom: 6px;
+  }
+  .stories-badges > span {
+    padding: 3px 7px;
+    font-size: 10.5px;
+  }
+  .stories-book-copy strong {
+    font-size: 17px;
+  }
+  .stories-book-summary {
+    font-size: 13px;
+  }
+  /* 랜딩은 좁은 화면에서 이 문장을 숨기지만, 여기서는 무엇을 하는 앱인지 알려 주는 한 줄이라 남긴다. */
+  .landing .stories-next .download-inner > div > p {
+    display: block;
+    margin-top: 12px;
+  }
+  .stories-next .button-primary {
+    margin-top: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stories-book .book-cover {
+    transition: none;
+  }
+}

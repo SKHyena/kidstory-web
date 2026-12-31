@@ -1467,6 +1467,11 @@ html {
   transform: rotate(-5deg);
   margin-top: 26px;
 }
+.classic-books figure a {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
 .classic-books figcaption {
   font-size: 14px;
   font-weight: 600;

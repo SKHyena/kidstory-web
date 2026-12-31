@@ -452,80 +452,91 @@ export default function HomePage() {
                   명작 동화는 무료로 만나 볼 수 있어요.
                 </ResponsiveCopy>
               </p>
-              <a className="text-link" href="#download">
-                앱에서 명작 읽기 <ArrowRight size={16} />
-              </a>
+              <Link className="text-link" href="/stories">
+                지금 바로 명작 읽기 <ArrowRight size={16} />
+              </Link>
             </div>
+            {/* 표지를 누르면 홈페이지에서 바로 읽는다. 숫자는 서버의 명작 id(`GET /public/classics`). */}
             <div className="classic-books">
               <figure>
-                <div className="book-cover">
-                  <Image
-                    src="/images/landing/red-riding-hood.webp"
-                    alt="꽃밭을 걷는 빨간 모자와 늑대 삽화"
-                    width={750}
-                    height={1125}
-                    sizes="(max-width: 760px) 40vw, 240px"
-                  />
-                </div>
-                <figcaption>
-                  빨간 모자 <span>명작 동화</span>
-                </figcaption>
+                <Link href="/stories/2">
+                  <div className="book-cover">
+                    <Image
+                      src="/images/landing/red-riding-hood.webp"
+                      alt="꽃밭을 걷는 빨간 모자와 늑대 삽화"
+                      width={750}
+                      height={1125}
+                      sizes="(max-width: 760px) 40vw, 240px"
+                    />
+                  </div>
+                  <figcaption>
+                    빨간 모자 <span>명작 동화</span>
+                  </figcaption>
+                </Link>
               </figure>
               <figure>
-                <div className="book-cover">
-                  <Image
-                    src="/images/landing/three-pigs.webp"
-                    alt="늑대와 아기 돼지 삼 형제의 수채화 삽화"
-                    width={750}
-                    height={1125}
-                    sizes="(max-width: 760px) 40vw, 240px"
-                  />
-                </div>
-                <figcaption>
-                  아기 돼지 삼 형제 <span>명작 동화</span>
-                </figcaption>
+                <Link href="/stories/1">
+                  <div className="book-cover">
+                    <Image
+                      src="/images/landing/three-pigs.webp"
+                      alt="늑대와 아기 돼지 삼 형제의 수채화 삽화"
+                      width={750}
+                      height={1125}
+                      sizes="(max-width: 760px) 40vw, 240px"
+                    />
+                  </div>
+                  <figcaption>
+                    아기 돼지 삼 형제 <span>명작 동화</span>
+                  </figcaption>
+                </Link>
               </figure>
               <figure>
-                <div className="book-cover">
-                  <Image
-                    src="/images/landing/bremen-musicians.webp"
-                    alt="노을 진 시골길에서 음악가의 꿈을 품고 길을 떠나는 당나귀 삽화"
-                    width={750}
-                    height={1125}
-                    sizes="(max-width: 760px) 42vw, 190px"
-                  />
-                </div>
-                <figcaption>
-                  브레멘 음악대 <span>명작 동화</span>
-                </figcaption>
+                <Link href="/stories/3">
+                  <div className="book-cover">
+                    <Image
+                      src="/images/landing/bremen-musicians.webp"
+                      alt="노을 진 시골길에서 음악가의 꿈을 품고 길을 떠나는 당나귀 삽화"
+                      width={750}
+                      height={1125}
+                      sizes="(max-width: 760px) 42vw, 190px"
+                    />
+                  </div>
+                  <figcaption>
+                    브레멘 음악대 <span>명작 동화</span>
+                  </figcaption>
+                </Link>
               </figure>
               <figure>
-                <div className="book-cover">
-                  <Image
-                    src="/images/landing/rapunzel.webp"
-                    alt="노을 진 숲 위 높은 탑 창가에서 긴 금발을 늘어뜨린 라푼젤 삽화"
-                    width={750}
-                    height={1125}
-                    sizes="(max-width: 760px) 42vw, 190px"
-                  />
-                </div>
-                <figcaption>
-                  라푼젤 <span>명작 동화</span>
-                </figcaption>
+                <Link href="/stories/4">
+                  <div className="book-cover">
+                    <Image
+                      src="/images/landing/rapunzel.webp"
+                      alt="노을 진 숲 위 높은 탑 창가에서 긴 금발을 늘어뜨린 라푼젤 삽화"
+                      width={750}
+                      height={1125}
+                      sizes="(max-width: 760px) 42vw, 190px"
+                    />
+                  </div>
+                  <figcaption>
+                    라푼젤 <span>명작 동화</span>
+                  </figcaption>
+                </Link>
               </figure>
               <figure>
-                <div className="book-cover">
-                  <Image
-                    src="/images/landing/golden-axe.webp"
-                    alt="연못에서 금도끼를 들고 나타난 산신령과 나무꾼 삽화"
-                    width={750}
-                    height={1125}
-                    sizes="(max-width: 760px) 42vw, 190px"
-                  />
-                </div>
-                <figcaption>
-                  금도끼 은도끼 <span>전래 동화</span>
-                </figcaption>
+                <Link href="/stories/5">
+                  <div className="book-cover">
+                    <Image
+                      src="/images/landing/golden-axe.webp"
+                      alt="연못에서 금도끼를 들고 나타난 산신령과 나무꾼 삽화"
+                      width={750}
+                      height={1125}
+                      sizes="(max-width: 760px) 42vw, 190px"
+                    />
+                  </div>
+                  <figcaption>
+                    금도끼 은도끼 <span>전래 동화</span>
+                  </figcaption>
+                </Link>
               </figure>
             </div>
           </div>

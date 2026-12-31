@@ -1,0 +1,728 @@
+/*
+ * 명작 동화 읽기 화면. 색·간격·글자 크기는 앱(kidstory-flutter)의 읽기 화면 값을 그대로 쓴다.
+ * 폰 세로는 그림이 화면을 채우고 글이 그 위에 놓이며, 넓은 가로 화면(폭 840 이상)은 왼쪽 쪽에 그림,
+ * 오른쪽 쪽에 글을 둔 펼친 책으로 바뀐다.
+ */
+@font-face {
+  font-family: KidStoryGaegu;
+  src: url("/fonts/Gaegu-Bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+}
+
+.kr-root {
+  --kr-paper: #faf7f0;
+  --kr-ink: #292038;
+  --kr-cream: #fff3d4;
+  --kr-primary: #6b539d;
+  --kr-primary-pressed: #533d80;
+  --kr-primary-soft: #eae3f6;
+  --kr-muted: #696174;
+  --kr-outline: #83798f;
+  --kr-safe-top: env(safe-area-inset-top, 0px);
+  --kr-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --kr-story-font: KidStoryGaegu, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  --kr-text-size: 22px;
+  --kr-book-max: 320px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+  container-type: size;
+  background: var(--kr-paper);
+  color: var(--kr-ink);
+  font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  word-break: keep-all;
+  touch-action: pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  cursor: default;
+}
+.kr-root *,
+.kr-root *::before,
+.kr-root *::after {
+  box-sizing: border-box;
+}
+.kr-root img {
+  -webkit-user-drag: none;
+}
+.kr-root a {
+  text-decoration: none;
+}
+.kr-root :focus-visible {
+  outline: 2px solid var(--kr-primary);
+  outline-offset: 2px;
+}
+
+/* ── 겹쳐 둔 장 ─────────────────────────────────────────── */
+.kr-sheet,
+.kr-kept,
+.kr-flap,
+.kr-mirror {
+  position: absolute;
+  inset: 0;
+}
+.kr-flap {
+  display: none;
+  pointer-events: none;
+}
+.kr-mirror {
+  transform-origin: 0 0;
+}
+.kr-fx {
+  position: absolute;
+  inset: 0;
+  display: none;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ── 공통 버튼(앱 KidButton) ────────────────────────────── */
+.kr-button {
+  display: flex;
+  width: 100%;
+  min-height: 56px;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 20px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--kr-primary);
+  color: #fff;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  cursor: pointer;
+}
+.kr-button:hover {
+  background: var(--kr-primary-pressed);
+}
+.kr-button--secondary {
+  border: 1px solid var(--kr-outline);
+  background: transparent;
+  color: var(--kr-primary);
+}
+.kr-button--secondary:hover {
+  background: #6b539d14;
+}
+.kr-button--quiet {
+  min-height: 48px;
+  padding: 8px 12px;
+  background: transparent;
+  color: var(--kr-primary);
+  font-size: 14px;
+}
+.kr-button--quiet:hover {
+  background: #6b539d14;
+}
+.kr-grow,
+.kr-top-space {
+  flex: 1 1 0;
+}
+
+/* ── 표지 ───────────────────────────────────────────────── */
+.kr-cover {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--kr-safe-top) 0 var(--kr-safe-bottom);
+  background: var(--kr-paper);
+}
+.kr-cover-top {
+  display: flex;
+  align-self: stretch;
+  padding: 4px 4px 0;
+}
+.kr-icon-button {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  border-radius: 50%;
+  color: var(--kr-ink);
+}
+.kr-icon-button:hover {
+  background: #29203810;
+}
+.kr-cover-label {
+  margin: 0 0 24px;
+  color: var(--kr-primary);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0.6px;
+}
+/* 3:4 표지. 화면 폭의 64%까지(폰 320, 태블릿 460), 남은 높이에 맞춰 줄어든다. */
+.kr-cover-bookwrap {
+  --kr-book-box: min(64cqw, var(--kr-book-max));
+  display: flex;
+  flex: 8 1 0;
+  width: 100%;
+  min-height: 0;
+  max-height: calc((var(--kr-book-box) - 7px) * 4 / 3 + 7px);
+  justify-content: center;
+  /* 표지 뒤 종이 단면이 오른쪽·아래로 비치는 만큼 자리를 둔다. */
+  padding: 0 7px 7px 0;
+}
+.kr-book {
+  position: relative;
+  height: 100%;
+  aspect-ratio: 3 / 4;
+  /* 원근 + 세로축 회전으로 책이 살짝 비스듬히 선 것처럼 보이게 한다. */
+  transform: perspective(909px) rotateY(12.6deg);
+}
+/* 표지 뒤 종이 단면: 오른쪽·아래로 조금씩 밀린 크림색 종이 3장 */
+.kr-book-leaf {
+  position: absolute;
+  left: 10px;
+  border: 0.6px solid #29203814;
+  border-radius: 0 12px 12px 0;
+}
+.kr-book-leaf:nth-child(1) {
+  top: 4.5px;
+  right: -7px;
+  bottom: -7px;
+  background: #f3eee4;
+  box-shadow: 10px 16px 26px #29203833;
+}
+.kr-book-leaf:nth-child(2) {
+  top: 3px;
+  right: -4.67px;
+  bottom: -4.67px;
+  background: #f5f1e8;
+}
+.kr-book-leaf:nth-child(3) {
+  top: 1.5px;
+  right: -2.33px;
+  bottom: -2.33px;
+  background: #f8f4ec;
+}
+.kr-book-face {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: 4px 14px 14px 4px;
+  background: var(--kr-primary-soft);
+}
+.kr-book-face img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* 책등의 어둠, 표지가 접히는 홈(어두운 선 + 반사광), 비스듬한 반사광 */
+.kr-book-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, transparent 13px, #29203847 13px, #29203847 14.4px, #ffffff38 14.4px, #ffffff38 16.4px, transparent 16.4px),
+    linear-gradient(90deg, #29203866, #29203822 55%, #29203800) left / 22px 100% no-repeat,
+    linear-gradient(to bottom right, #ffffff26, #ffffff00 35%, #ffffff00 70%, #29203814);
+}
+.kr-cover-title {
+  display: -webkit-box;
+  margin: 32px 0 0;
+  padding: 0 32px;
+  overflow: hidden;
+  color: var(--kr-ink);
+  font-family: var(--kr-story-font);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+.kr-cover-action {
+  width: 100%;
+  max-width: 480px;
+  margin-bottom: 16px;
+  padding: 0 32px;
+}
+.kr-cover-hint {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 24px;
+  color: var(--kr-muted);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+/* ── 본문 한 장 ─────────────────────────────────────────── */
+.kr-page {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--kr-paper);
+  --kr-tone: var(--kr-cream);
+  --kr-control-fill: #29203873;
+}
+.kr-leaf,
+.kr-gutter {
+  display: none;
+}
+.kr-page-blur {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.1);
+}
+/* 흐린 배경을 밤 자두색으로 살짝 눌러 전경 삽화가 돋보이게 */
+.kr-page-tint {
+  position: absolute;
+  inset: 0;
+  background: #29203838;
+}
+.kr-picture {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+.kr-frame {
+  display: grid;
+  width: min(100cqw, 75cqh);
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  place-items: center;
+  color: var(--kr-muted);
+}
+.kr-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* 고정 3:4 틀 안에서 그림만 미세하게 확대한다. 지금 보는 장에서만 움직인다. */
+.kr-page.is-current .kr-frame img {
+  animation: kr-kenburns 3s ease-in-out infinite alternate;
+}
+@keyframes kr-kenburns {
+  from { transform: scale(1); }
+  to { transform: scale(1.04); }
+}
+.kr-page-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, #29203800 0%, #29203800 40%, #292038d1 100%);
+}
+.kr-words {
+  position: absolute;
+  right: 24px;
+  bottom: calc(48px + var(--kr-safe-bottom));
+  left: 24px;
+  display: flex;
+  justify-content: center;
+  color: var(--kr-tone);
+}
+.kr-words-inner {
+  width: 100%;
+  max-width: 650px;
+}
+.kr-text {
+  margin: 0;
+  font-family: var(--kr-story-font);
+  font-size: var(--kr-text-size);
+  font-weight: 700;
+  line-height: 1.4;
+  text-shadow: 0 0 8px #29203880;
+}
+/* 삽화가 없는 장면은 종이 위에 먹색 본문으로 읽는다. */
+.kr-page--plain {
+  --kr-tone: var(--kr-ink);
+  --kr-control-fill: #29203814;
+}
+.kr-page--plain .kr-picture {
+  display: none;
+}
+.kr-page--plain .kr-words {
+  top: calc(64px + var(--kr-safe-top));
+  bottom: calc(40px + var(--kr-safe-bottom));
+  align-items: center;
+}
+.kr-page--plain .kr-text {
+  text-shadow: none;
+}
+
+/* 문단이 여러 개인 장: 진행 점(현재 문단은 가로로 긴 점)과 ‹ › 버튼 */
+.kr-beat-head {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+}
+.kr-dots {
+  display: flex;
+  align-items: center;
+}
+.kr-dot {
+  width: 6px;
+  height: 6px;
+  margin-right: 5px;
+  border-radius: 3px;
+  background: var(--kr-tone);
+  opacity: 0.4;
+  transition: width 0.2s, opacity 0.2s;
+}
+.kr-dot.is-read {
+  opacity: 0.95;
+}
+.kr-dot.is-on {
+  width: 16px;
+}
+/* 눈에 보이는 원은 30, 누르는 영역은 48 */
+.kr-beat-button {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--kr-tone);
+  cursor: pointer;
+}
+.kr-beat-button span {
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--kr-control-fill);
+}
+.kr-beats {
+  display: grid;
+  margin-top: 8px;
+}
+/* 나가는 문단은 앞 40% 동안 사라지고, 들어오는 문단은 그 뒤에 나타난다(전체 360ms). */
+.kr-beats > .kr-text {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transition: opacity 144ms cubic-bezier(0.42, 0, 1, 1);
+}
+.kr-beats > .kr-text.is-on {
+  opacity: 1;
+  transition: opacity 216ms cubic-bezier(0, 0, 0.58, 1) 144ms;
+}
+
+/* ── 상단 오버레이: 뒤로 + 낭독 + 현재/전체 + 진행바 ────── */
+.kr-top {
+  --kr-bar: var(--kr-cream);
+  --kr-track: #fff3d44d;
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 200;
+  padding: calc(var(--kr-safe-top) + 4px) 12px 16px 8px;
+  background: linear-gradient(to bottom, #29203880, #29203800);
+  pointer-events: none;
+}
+.kr-top > * {
+  pointer-events: auto;
+}
+.kr-top-row {
+  display: flex;
+  align-items: center;
+  pointer-events: none;
+}
+.kr-top-row > * {
+  pointer-events: auto;
+}
+.kr-top-row > .kr-top-space {
+  pointer-events: none;
+}
+/* 삽화 위 원형 버튼. 누르는 영역 48, 눈에 보이는 원은 40 */
+.kr-overlay-button {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.kr-overlay-button span {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  place-items: center;
+  border-radius: 50%;
+  background: #29203866;
+  color: var(--kr-cream);
+}
+.kr-counter {
+  margin-left: 4px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  background: #29203866;
+  color: var(--kr-cream);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+/* 진행바: 막대 두께 4, 손잡이 12, 잡기 쉽도록 터치 영역 높이 28 */
+.kr-scrub {
+  position: relative;
+  height: 28px;
+  margin-top: 8px;
+  cursor: pointer;
+  touch-action: none;
+}
+.kr-scrub-track {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  left: 4px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background: var(--kr-track);
+  transform: translateY(-50%);
+}
+.kr-scrub-fill {
+  display: block;
+  width: calc(var(--kr-fill) * 100%);
+  height: 100%;
+  background: var(--kr-bar);
+}
+.kr-scrub-knob {
+  position: absolute;
+  top: 50%;
+  left: calc(4px + (100% - 4px) * var(--kr-fill));
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--kr-bar);
+  box-shadow: 0 1px 4px #29203840;
+  transform: translate(-50%, -50%);
+  transition: width 0.12s, height 0.12s;
+}
+.kr-scrub.is-scrubbing .kr-scrub-track {
+  height: 6px;
+}
+.kr-scrub.is-scrubbing .kr-scrub-knob {
+  width: 20px;
+  height: 20px;
+}
+.kr-scrub-bubble {
+  position: absolute;
+  top: 30px;
+  left: calc(4px + (100% - 4px) * var(--kr-fill));
+  width: 60px;
+  padding: 4px 0;
+  border-radius: 20px;
+  background: #292038bf;
+  color: var(--kr-cream);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  transform: translateX(-50%);
+}
+
+/* ── 안내 말풍선 ────────────────────────────────────────── */
+.kr-coach,
+.kr-swipe-hint {
+  position: absolute;
+  z-index: 150;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+}
+.kr-coach {
+  inset: 0 24px;
+  transition: opacity 0.25s;
+}
+.kr-swipe-hint {
+  top: 0;
+  right: 16px;
+  bottom: 0;
+  transition: opacity 0.2s;
+}
+.kr-coach[data-show="true"],
+.kr-swipe-hint[data-show="true"] {
+  opacity: 1;
+}
+.kr-coach > div,
+.kr-swipe-hint > div {
+  display: flex;
+  align-items: center;
+  border-radius: 20px;
+  color: var(--kr-cream);
+  font-weight: 600;
+  line-height: 1.45;
+}
+.kr-coach > div {
+  gap: 8px;
+  padding: 12px 16px;
+  background: #292038b8;
+  font-size: 15px;
+}
+.kr-swipe-hint > div {
+  gap: 4px;
+  padding: 8px 12px;
+  background: #29203899;
+  font-size: 16px;
+}
+
+/* ── 다 읽은 화면 ───────────────────────────────────────── */
+.kr-end {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: var(--kr-safe-top) 32px var(--kr-safe-bottom);
+  background: var(--kr-paper);
+}
+.kr-end-inner {
+  display: flex;
+  width: 100%;
+  max-width: 480px;
+  flex-direction: column;
+  align-items: center;
+}
+.kr-end-art {
+  width: 180px;
+  height: 180px;
+  max-height: 24cqh;
+  object-fit: contain;
+}
+.kr-end-title {
+  margin: 16px 0 0;
+  color: var(--kr-ink);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.5px;
+}
+.kr-end-copy {
+  margin: 12px 0 32px;
+  color: var(--kr-muted);
+  font-size: 16px;
+  line-height: 1.65;
+  text-align: center;
+}
+.kr-end .kr-button + .kr-button {
+  margin-top: 8px;
+}
+
+/* ── 태블릿(짧은 변 600 이상): 본문 글자 28, 표지 최대 폭 460 ── */
+@media (min-width: 600px) and (min-height: 600px) {
+  .kr-root {
+    --kr-text-size: 28px;
+    --kr-book-max: 460px;
+  }
+}
+
+/* ── 펼친 책(폭 840 이상이고 가로가 더 길 때): 왼쪽 쪽 그림, 오른쪽 쪽 글 ── */
+@media (min-width: 840px) and (orientation: landscape) {
+  .kr-page {
+    --kr-tone: var(--kr-ink);
+    --kr-control-fill: #29203814;
+    /* 위쪽 버튼·진행바 아래에서 시작한다. */
+    --kr-spread-top: calc(var(--kr-safe-top) + 92px);
+    --kr-spread-bottom: calc(var(--kr-safe-bottom) + 32px);
+  }
+  .kr-page-blur,
+  .kr-page-tint,
+  .kr-page-shade {
+    display: none;
+  }
+  /* 두 쪽 모두 은은한 수채화 종이 질감을 깐다. */
+  .kr-leaf {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    display: block;
+    width: 50%;
+    background: var(--kr-paper) url("/images/reader/paper-texture.webp") center / cover;
+  }
+  .kr-leaf--right {
+    left: 50%;
+  }
+  .kr-picture,
+  .kr-page--plain .kr-picture {
+    right: 50%;
+    display: grid;
+    padding: var(--kr-spread-top) 24px var(--kr-spread-bottom) 32px;
+  }
+  .kr-frame {
+    width: min(50cqw - 56px, (100cqh - var(--kr-spread-top) - var(--kr-spread-bottom)) * 0.75);
+    border-radius: 12px;
+  }
+  .kr-page--plain .kr-frame {
+    background: var(--kr-primary-soft);
+  }
+  .kr-words,
+  .kr-page--plain .kr-words {
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 50%;
+    align-items: center;
+    padding: var(--kr-spread-top) 48px var(--kr-spread-bottom);
+  }
+  .kr-words-inner {
+    max-width: 520px;
+  }
+  .kr-text {
+    font-size: 28px;
+    line-height: 1.6;
+    text-shadow: none;
+  }
+  /* 책이 접히는 골: 양쪽 종이가 가운데로 말려 들어가는 부드러운 그림자 */
+  .kr-gutter {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: calc(50% - 36px);
+    display: block;
+    width: 72px;
+    background: linear-gradient(90deg, #29203800 0%, #2920380d 38%, #2920381f 50%, #2920380a 64%, #29203800 100%);
+    pointer-events: none;
+  }
+  /* 종이 위라 어두운 그라데이션을 빼고 진행바를 먹색으로, 왼쪽(그림) 쪽 위에만 둔다. */
+  .kr-top {
+    --kr-bar: var(--kr-ink);
+    --kr-track: #2920381f;
+    background: none;
+  }
+  .kr-scrub {
+    width: calc(50cqw - 32px);
+  }
+  /* 안내는 접힘선에 걸치지 않도록 오른쪽(글) 쪽 위쪽 가운데에 둔다. */
+  .kr-coach {
+    inset: 0 24px 50% calc(50% + 24px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kr-page.is-current .kr-frame img {
+    animation: none;
+  }
+  .kr-beats > .kr-text,
+  .kr-beats > .kr-text.is-on,
+  .kr-dot {
+    transition: none;
+  }
+}

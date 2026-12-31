@@ -51,16 +51,31 @@
 .footer-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 20px;
-  font-size: 11px;
-  color: #696174;
+  justify-content: flex-end;
+  gap: 8px;
+  font-size: 12px;
 }
 
+/* 누를 수 있는 메뉴라는 것이 보이도록, 옆의 안내 글과 달리 테두리를 두른 알약 버튼으로 둔다. */
 .footer-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  padding: 8px 15px;
+  border: 1px solid #ddd5e8;
+  border-radius: 50px;
+  background: #fffdf9;
+  color: #5a4780;
+  font-weight: 600;
   text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
 }
 
-.footer-links a:hover {
+.footer-links a:hover,
+.footer-links a:focus-visible {
+  border-color: #b9a6d6;
+  background: #f2eefa;
   color: var(--footer-purple);
 }
 
@@ -81,7 +96,7 @@
 @media (max-width: 1024px) {
   .site-footer.site-container { width: calc(100% - 56px); }
   .footer-top { align-items: flex-start; }
-  .footer-links { max-width: 350px; justify-content: flex-end; }
+  .footer-links { max-width: 420px; }
 }
 
 @media (max-width: 760px) {
@@ -92,12 +107,11 @@
   .site-footer .footer-top p { font-size: 12px; }
   .footer-links {
     justify-content: flex-start;
-    gap: 4px 18px;
+    gap: 8px;
     margin-top: 18px;
     max-width: none;
-    font-size: 12px;
   }
-  .footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer-links a { min-height: 44px; }
   .footer-bottom { font-size: 9px; gap: 20px; }
   .footer-bottom > span:last-child { display: none; }
 }
