@@ -1,265 +1,99 @@
 /*
- * 사진 한 장 → 여러 그림체. 랜딩의 종이색·보라 위에서, 장식 테두리 없이 흰 여백만 두른 카드 두 장을 둔다.
- * 그림에 거는 규칙은 `.download-art img`(랜딩) 보다 앞서도록 `.photo-styles` 를 붙여 쓴다.
+ * 사진 두 장 → 그림체 카드 네 장. 모든 카드를 하나의 완만한 호 위에 고르게 펼친다.
+ * 크기는 전부 카드 너비(--w) 하나에서 나오고, --w 는 그림이 놓일 자리의 너비에 맞춰 정해진다.
+ * 그림에 거는 규칙은 `.download-art img`(랜딩) 보다 앞서도록 `.photo-fan` 을 붙여 쓴다.
  */
-.photo-styles {
-  --morph-wipe: 1050ms;
-  --morph-ease: cubic-bezier(0.6, 0.02, 0.3, 1);
+.photo-fan {
+  container-type: inline-size;
+  padding-block: clamp(8px, 1.6vw, 20px);
+}
+.photo-fan-stage {
+  --w: min(116px, calc(100cqw / (var(--row) + 0.15)));
+  --spread: cubic-bezier(0.22, 0.8, 0.24, 1);
+  width: calc(var(--w) * var(--row));
+  margin-inline: auto;
+}
+.photo-fan-cards {
   position: relative;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  gap: clamp(14px, 3vw, 36px);
-  padding-block: 12px 8px;
+  /* 양 끝 카드는 호를 따라 내려가므로 그만큼 자리를 더 둔다. */
+  height: calc(var(--w) * var(--ratio) * 1.15);
 }
-.morph {
-  position: relative;
-  flex: 0 1 270px;
-  min-width: 0;
-  margin: 0;
-}
-.morph--doyun {
-  rotate: -3deg;
-}
-.morph--harin {
-  margin-top: clamp(20px, 4vw, 44px);
-  rotate: 2.5deg;
-}
-/* 뒤에 한 장 더 포개진 종이: 그림이 여러 장이라는 느낌만 준다. */
-.morph::before {
-  content: "";
+.photo-fan-card {
   position: absolute;
-  inset: 0 0 auto;
-  aspect-ratio: 4 / 5;
-  border-radius: clamp(18px, 2.4vw, 26px);
-  background: #fffaf0;
-  box-shadow: 0 10px 22px -12px #4a356a59;
-  rotate: 4.5deg;
-  translate: 5px 3px;
-}
-.morph--harin::before {
-  rotate: -4deg;
-  translate: -5px 3px;
-}
-.morph-card {
-  position: relative;
+  top: 0;
+  left: calc(var(--w) * var(--o));
+  width: var(--w);
   aspect-ratio: 4 / 5;
   overflow: hidden;
-  border: clamp(4px, 0.6vw, 7px) solid #fffdf8;
-  border-radius: clamp(18px, 2.4vw, 26px);
+  border: max(3px, calc(var(--w) * 0.036)) solid #fffdf8;
+  border-radius: calc(var(--w) * 0.12);
   background: #fdf6e7;
   box-shadow:
-    0 26px 44px -22px #4a356a73,
-    0 4px 12px #4a356a1f;
+    0 14px 22px -14px #4a356a73,
+    0 1px 5px #4a356a26;
+  rotate: var(--a);
+  translate: 0 var(--y);
+  transition:
+    rotate 0.75s var(--spread) calc(var(--n) * 60ms),
+    translate 0.75s var(--spread) calc(var(--n) * 60ms);
 }
-.photo-styles .morph-layer {
-  position: absolute;
-  inset: 0;
+.photo-fan .photo-fan-card img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  visibility: hidden;
 }
-.photo-styles .morph-layer[data-state="shown"],
-.photo-styles .morph-layer[data-state="under"] {
-  visibility: visible;
-}
-/* 새 그림은 위에 얹혀, 왼쪽에서 오른쪽으로 비스듬히 드러난다. */
-.photo-styles .morph-layer[data-state="in"] {
-  z-index: 1;
-  visibility: visible;
-  animation: morph-wipe var(--morph-wipe) var(--morph-ease) both;
-}
-@keyframes morph-wipe {
-  from { clip-path: polygon(0 0, 0% 0, -28% 100%, 0 100%); }
-  to { clip-path: polygon(0 0, 128% 0, 100% 100%, 0 100%); }
-}
-.morph-seam {
+.photo-fan-arrow,
+.photo-fan-star {
   position: absolute;
-  z-index: 2;
-  top: -10%;
-  left: -22%;
-  width: 16%;
-  height: 120%;
-  background: linear-gradient(90deg, #fff0, #ffffffb8 40%, #fff3c9 50%, #ffffffb8 60%, #fff0);
-  filter: blur(1.5px);
-  pointer-events: none;
-  transform: skewX(-12.6deg);
-  animation: morph-seam var(--morph-wipe) var(--morph-ease) both;
-}
-@keyframes morph-seam {
-  from { left: -22%; opacity: 1; }
-  90% { opacity: 1; }
-  to { left: 106%; opacity: 0; }
-}
-
-/* 동작 줄이기: 사진 반·그림 반으로 세워 두고 그림 쪽만 천천히 바꾼다. */
-.photo-styles .morph-layer[data-state="half"],
-.photo-styles .morph-layer[data-state="half-in"],
-.photo-styles .morph-layer[data-state="half-under"] {
-  z-index: 1;
-  visibility: visible;
-  clip-path: polygon(57% 0, 100% 0, 100% 100%, 43% 100%);
-}
-.photo-styles .morph-layer[data-state="half-in"] {
-  z-index: 2;
-  animation: morph-fade 0.7s ease both;
-}
-@keyframes morph-fade {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-.morph-split {
-  position: absolute;
-  z-index: 3;
-  top: -2%;
-  left: 50%;
-  width: 3px;
-  height: 104%;
-  margin-left: -1.5px;
-  background: #fffdf8;
-  box-shadow: 0 0 10px #4a356a40;
-  pointer-events: none;
-  transform: skewX(-6.39deg);
-}
-.morph-split-mark {
-  position: absolute;
-  z-index: 3;
-  top: 76%;
-  left: 46.4%;
-  display: grid;
-  place-items: center;
-  width: clamp(26px, 3.4vw, 34px);
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: #fffdf8;
-  box-shadow: 0 4px 12px #4a356a40;
-  color: #7559a6;
+  left: calc(var(--w) * var(--c));
   translate: -50% -50%;
-  pointer-events: none;
 }
-
-/* 지금 보이는 것이 사진인지, 어느 그림체인지 */
-.morph-chip {
-  position: absolute;
-  z-index: 4;
-  top: 10px;
-  left: 10px;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 6px 11px 6px 9px;
-  border-radius: 50px;
-  background: linear-gradient(120deg, #8264ac, #5c4088);
-  box-shadow: 0 4px 10px #4a356a33;
-  color: #fff;
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 1.2;
-  white-space: nowrap;
-  animation: morph-fade 0.45s ease both;
+.photo-fan-arrow {
+  transition: opacity 0.4s ease 0.55s;
 }
-.morph-chip.is-photo {
-  background: #fffdf8f2;
-  color: #4a3a66;
+.photo-fan-star {
+  transition: visibility 0s linear 0.55s;
 }
-.morph-chip--end {
-  top: auto;
-  right: 10px;
-  bottom: 10px;
-  left: auto;
+.photo-fan-arrow {
+  top: calc(var(--w) * var(--ratio) * 0.5);
+  width: calc(var(--w) * 0.34);
+  color: #a48fc9;
 }
-
-/* 아래 작은 그림들: 사진 › 그림체들. 누르면 그 그림을 바로 본다. */
-.morph-strip {
-  --thumb: clamp(25px, 6.8vw, 42px);
+.photo-fan-star {
+  --sparkle-size: calc(var(--w) * 0.24);
+  top: calc(var(--w) * var(--ratio) * 0.2);
+}
+.photo-fan-labels {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(4px, 0.8vw, 8px);
-  margin-top: clamp(12px, 1.8vw, 18px);
+  height: 1.4em;
+  margin-top: calc(var(--w) * 0.05);
+  color: #6b5f7d;
+  font-family: KidStoryGaegu, sans-serif;
+  font-size: clamp(12px, calc(var(--w) * 0.155), 18px);
+  line-height: 1.4;
+  transition: opacity 0.4s ease 0.55s;
 }
-.morph-thumb {
-  display: block;
-  flex: 0 0 var(--thumb);
-  width: var(--thumb);
-  aspect-ratio: 1;
-  padding: 0;
-  overflow: hidden;
-  border: 2px solid #fffdf8;
-  border-radius: 30%;
-  background: #fdf6e7;
-  box-shadow: 0 3px 8px #4a356a26;
-  cursor: pointer;
-  opacity: 0.78;
-  transition: opacity 0.25s, scale 0.25s, translate 0.25s, box-shadow 0.25s;
-}
-.photo-styles .morph-thumb img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 30%;
-}
-.morph-thumb:hover {
-  opacity: 1;
-  translate: 0 -2px;
-}
-.morph-thumb:focus-visible {
-  outline: 2px solid #6b539d;
-  outline-offset: 2px;
-}
-.morph-thumb.is-on {
-  box-shadow: 0 0 0 2px #7d5fb0, 0 5px 12px #4a356a40;
-  opacity: 1;
-  scale: 1.08;
-}
-.morph-arrow {
-  flex: none;
-  color: #8f7bb3;
-}
-
-.photo-styles-star {
+.photo-fan-labels span {
   position: absolute;
-  z-index: 1;
-}
-.photo-styles-star-one {
-  --sparkle-size: clamp(28px, 4.2vw, 50px);
-  top: -5%;
-  left: 45%;
-}
-.photo-styles-star-two {
-  --sparkle-size: clamp(18px, 2.8vw, 32px);
-  --sparkle-delay: -2.4s;
-  right: 0;
-  bottom: 26%;
+  left: calc(var(--w) * var(--c));
+  translate: -50% 0;
+  white-space: nowrap;
 }
 
-@media (max-width: 760px) {
-  .photo-styles {
-    padding-block: 4px 6px;
-  }
-  .morph {
-    flex-basis: 46%;
-  }
-  .morph-chip {
-    top: 7px;
-    left: 7px;
-    padding: 5px 9px 5px 7px;
-    font-size: 11px;
-  }
-  .morph-chip--end {
-    top: auto;
-    right: 7px;
-    bottom: 7px;
-    left: auto;
-  }
-  .morph-arrow {
-    width: 10px;
-    height: 10px;
-  }
-  .photo-styles-star-two {
-    display: none;
-  }
+/* 보이기 전: 첫 카드 자리에 한 덱으로 모여 있다. 보이면 이 규칙이 빠지면서 차례로 펼쳐진다. */
+.photo-fan[data-state="closed"] .photo-fan-card {
+  rotate: 0deg;
+  translate: calc(var(--w) * var(--o) * -1) 0;
+  transition: none;
+}
+.photo-fan[data-state="closed"] .photo-fan-arrow,
+.photo-fan[data-state="closed"] .photo-fan-labels {
+  opacity: 0;
+  transition: none;
+}
+/* 별은 떠다니는 움직임이 투명도를 쓰고 있어서, 보이고 안 보이고로 가린다. */
+.photo-fan[data-state="closed"] .photo-fan-star {
+  visibility: hidden;
+  transition: none;
 }
