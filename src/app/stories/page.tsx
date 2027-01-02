@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Headphones, Sparkles } from "lucide-react";
+import { ArrowRight, Headphones } from "lucide-react";
 import { AppLink } from "@/components/app-link";
 import { PhotoToStyles } from "@/components/landing/photo-to-styles";
 import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
 import { classicPath, getClassics } from "@/lib/classics";
 import "../landing.css";
 import "./stories.css";
@@ -33,30 +33,7 @@ export default async function StoriesPage() {
       <a className="skip-link" href="#main">
         본문으로 건너뛰기
       </a>
-      <header className="site-header">
-        <nav className="site-container nav-inner" aria-label="주 메뉴">
-          <Link href="/" className="wordmark nav-brand" aria-label="KidStory 홈">
-            <span className="nav-icon-wrap">
-              <Image src="/images/landing/app-icon.webp" alt="" width={44} height={44} className="nav-app-icon" />
-              <Sparkles className="nav-logo-sparkle" size={15} aria-hidden="true" />
-            </span>
-            <span className="nav-brand-copy">
-              <span>KidStory</span>
-              <small>우리 아이가 주인공인 동화</small>
-            </span>
-          </Link>
-          <div className="nav-links">
-            <Link href="/#features">KidStory 소개</Link>
-            <Link href="/stories" aria-current="page">명작 동화</Link>
-            <Link href="/#pricing">이용 요금</Link>
-            <Link href="/guide">동화 가이드</Link>
-          </div>
-          <Link href="/#download" className="button nav-download">
-            <span>앱 다운로드</span>
-            <span className="nav-download-arrow"><ArrowRight size={15} aria-hidden="true" /></span>
-          </Link>
-        </nav>
-      </header>
+      <SiteHeader current="stories" />
 
       <main id="main">
         <section className="site-container stories-library">

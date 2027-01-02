@@ -1,0 +1,6 @@
+/* 지금 보고 있는 메뉴. 나머지 모양은 landing.css 의 헤더를 그대로 쓴다. */
+.landing .nav-links a[aria-current="page"] {
+  color: var(--purple);
+  background: #ffffffd9;
+  box-shadow: 0 2px 8px #5b427510;
+}

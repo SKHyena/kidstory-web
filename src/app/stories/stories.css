@@ -2,12 +2,6 @@
  * 명작 동화 서재(/stories). 색·헤더·버튼·책 표지·내려받기 구역은 랜딩(landing.css)의 것을 그대로 쓰고,
  * 여기에는 서재에만 필요한 배치만 둔다.
  */
-.stories .nav-links a[aria-current="page"] {
-  color: var(--purple);
-  background: #ffffffd9;
-  box-shadow: 0 2px 8px #5b427510;
-}
-
 .stories-library {
   position: relative;
   isolation: isolate;
