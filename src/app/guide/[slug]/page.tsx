@@ -139,7 +139,7 @@ export default async function GuideArticle({ params }: PageProps) {
               <Image src="/images/landing/app-icon.webp" alt="" width={44} height={44} />
               <strong>KidStory</strong>
               <p>우리 아이가 주인공인 동화. 명작 동화와 첫 캐릭터는 무료예요.</p>
-              <StoreLinks />
+              <StoreLinks text />
             </div>
           </aside>
         </div>

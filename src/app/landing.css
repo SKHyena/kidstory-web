@@ -2129,10 +2129,33 @@ button[aria-pressed="true"] > .choice-check {
   margin-top: 18px;
 }
 .store-links {
+  --badge-h: 50px;
   display: flex;
-  gap: 10px;
+  gap: 14px;
   margin-top: 27px;
   flex-wrap: wrap;
+}
+/* 스토어 공식 배지. 애플·구글이 준 그림 그대로 쓴다: 색·모양을 바꾸지 않고, 움직이지 않고,
+   두 배지는 같은 높이로(40px 이상), 둘레는 배지 높이의 1/4 이상 비운다. */
+.store-badge {
+  display: block;
+  flex: none;
+  border-radius: 9px;
+  line-height: 0;
+}
+.store-badge img {
+  display: block;
+  width: auto;
+  height: var(--badge-h);
+}
+/* 구글 그림은 위아래에 투명 여백이 있다(세로 250 중 가운데 192가 배지). 보이는 높이를 맞춘다. */
+.store-badge-play img {
+  height: calc(var(--badge-h) * 250 / 192);
+  margin-block: calc(var(--badge-h) * -29 / 192);
+}
+.store-badge:focus-visible {
+  outline: 2px solid #644584;
+  outline-offset: 4px;
 }
 .store-link {
   display: flex;
@@ -2799,8 +2822,9 @@ button[aria-pressed="true"] > .choice-check {
     font-size: 12px;
   }
   .store-links {
+    --badge-h: 44px;
     justify-content: center;
-    gap: 9px;
+    gap: 12px;
   }
   .store-link {
     padding: 10px 13px;
@@ -3099,7 +3123,7 @@ button[aria-pressed="true"] > .choice-check {
   .download-app-icon { width: 48px; height: 48px; border-radius: 14px; }
   .download-inner h2 { font-size: clamp(27px, 7.4vw, 33px); }
   .download-inner > div > p { display: none; }
-  .store-links { gap: 8px; margin-top: 22px; }
+  .store-links { gap: 12px; margin-top: 22px; }
   .store-link { padding: 9px 11px; font-size: 13px; gap: 7px; min-width: 0; }
   .store-link svg { width: 18px; flex-shrink: 0; }
   .store-link small { font-size: 8px; }
@@ -3112,8 +3136,6 @@ button[aria-pressed="true"] > .choice-check {
   .site-container { width: calc(100% - 32px); }
   .nav-brand-copy small { display: none; }
   .plan-price > span { display: block; margin-left: 0; }
-  .store-links { flex-direction: column; align-items: stretch; }
-  .store-link { justify-content: center; }
   .gallery-scenes button svg { display: none; }
 }
 

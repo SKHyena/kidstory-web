@@ -338,6 +338,7 @@
 
 /* 스토어 버튼: 랜딩 내려받기 구역과 같은 보라 */
 .guide .store-link {
+  justify-content: center;
   min-height: 50px;
   padding: 8px 16px;
   border-color: #87659f;
@@ -866,6 +867,8 @@
   line-height: 1.7;
 }
 .guide-app-card .store-links {
+  --badge-h: 46px;
+  gap: 12px;
   margin-top: 16px;
 }
 

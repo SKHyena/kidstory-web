@@ -190,19 +190,15 @@ export function StoryCosts() {
   );
 }
 
-/** 스토어 버튼 두 개. 누르면 기존 스토어 클릭 측정이 그대로 남는다. */
-export function StoreLinks() {
+/**
+ * 스토어로 가는 링크 두 개. 누르면 기존 스토어 클릭 측정이 그대로 남는다.
+ * 공식 배지는 한 화면에 한 번만 쓰므로, 글 옆 카드처럼 두 번째 자리에서는 `text` 로 글자 버튼을 쓴다.
+ */
+export function StoreLinks({ text = false }: { text?: boolean }) {
   return (
     <div className="store-links">
-      {APP_STORE_URL && (
-        <AppStoreDownload>
-          <svg viewBox="0 0 24 24" width="21" height="24" fill="currentColor" aria-hidden="true">
-            <path d="M17.1 12.4c0-2 1.6-3 1.7-3.1-1-1.5-2.6-1.7-3.1-1.7-1.3-.1-2.6.8-3.3.8-.7 0-1.8-.8-2.9-.8-1.5 0-2.9.9-3.7 2.2-1.6 2.7-.4 6.8 1.1 9 .7 1.1 1.6 2.2 2.7 2.2 1.1 0 1.5-.7 2.9-.7 1.3 0 1.7.7 2.9.7 1.2 0 2-1.1 2.7-2.1.8-1.2 1.2-2.4 1.2-2.5-.1 0-2.2-.9-2.2-4zM14.8 6.2c.6-.8 1.1-1.8 1-2.9-.9 0-2.1.6-2.7 1.3-.6.6-1.1 1.7-1 2.7 1 .1 2-.5 2.7-1.1z" />
-          </svg>
-          <span><small>iPhone · iPad</small>App Store</span>
-        </AppStoreDownload>
-      )}
-      <AndroidDownload />
+      {APP_STORE_URL && <AppStoreDownload text={text} />}
+      <AndroidDownload text={text} />
     </div>
   );
 }
