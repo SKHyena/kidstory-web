@@ -11,7 +11,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const lastModified = new Date();
   const classics = await getClassics().catch(() => []);
   const guides = guidePosts.flatMap((post) => post.date
-    ? [{ url: `${SITE_URL}${guidePath(post.slug)}`, lastModified: post.date }]
+    ? [{ url: `${SITE_URL}${guidePath(post.slug)}`, lastModified: post.updated ?? post.date }]
     : []);
   const guideLastModified = guides.map((entry) => entry.lastModified).sort().pop();
 

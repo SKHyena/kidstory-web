@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { guidePath, guidePosts } from "@/content/guide/posts";
+import { guidePath, publishedPosts, STARTER_SLUG } from "@/content/guide/posts";
+import { GuideList } from "./guide-list";
 
-const title = "동화 만들기 가이드";
-const description = "사진으로 우리 아이 캐릭터를 만들고, 생활 습관과 좋아하는 친구를 이야기에 담아 보세요.";
+const title = "동화 가이드";
+const description = "아이 사진으로 그림책을 만드는 순서부터 잠자리에서 읽어 주는 요령까지, KidStory를 쓰는 보호자를 위한 글을 모았어요.";
 
 export const metadata: Metadata = {
   title,
@@ -15,30 +13,24 @@ export const metadata: Metadata = {
 };
 
 export default function GuidePage() {
+  const posts = publishedPosts.map((post) => ({
+    href: guidePath(post.slug),
+    title: post.title,
+    description: post.description,
+    tags: post.tags,
+    date: post.date ?? "",
+    minutes: post.outline.minutes,
+    image: post.image,
+    starter: post.slug === STARTER_SLUG,
+  }));
+
   return (
-    <>
-      <main className="guide-shell guide-index">
-        <header className="guide-section-heading">
-          <h1>{title}</h1>
-          <p>{description}</p>
-        </header>
-        <ul className="guide-index-list">
-          {guidePosts.filter((post) => post.date).map((post) => (
-            <li key={post.slug}>
-              <Link href={guidePath(post.slug)} className="guide-index-card">
-                <div className="guide-index-media">
-                  <Image src={post.image} alt="" fill sizes="(max-width: 760px) 90vw, 380px" />
-                </div>
-                <div className="guide-index-copy">
-                  <h2>{post.title}</h2>
-                  <p>{post.description}</p>
-                  <span><time dateTime={post.date}>{post.date?.replaceAll("-", ".")}</time><ArrowRight size={18} aria-hidden="true" /></span>
-                </div>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </main>
-    </>
+    <main id="main" className="site-container guide-index">
+      <header className="guide-index-head">
+        <h1>{title}</h1>
+        <p>{description}</p>
+      </header>
+      <GuideList posts={posts} />
+    </main>
   );
 }

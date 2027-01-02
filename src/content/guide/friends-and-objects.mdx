@@ -1,56 +1,105 @@
 ---
-title: "좋아하는 친구와 물건을 사진으로 동화에 넣는 법"
-description: "친구나 인형 사진을 이야기 자료로 등록하고, 사진 속 모습과 역할이 원고와 삽화에 이어지도록 KidStory에서 그림책을 만들어 보세요."
-tags: ["함께할 친구와 물건", "사진 자료", "앱 사용법"]
+title: "아이가 아끼는 인형과 친구를 동화에 등장시키는 법"
+description: "인형이나 친구를 사진과 함께 등록하면 동화 속에 비슷한 모습으로 나와요. 등록하는 순서, 역할을 정하는 요령, 드는 크레딧을 정리했어요."
+tags: ["앱 사용법"]
 author: "KidStory"
 date: "2026-12-13"
+updated: "2027-01-02"
 ---
 
-import Image from "next/image";
-import { CopyStoryExample } from "@/app/guide/copy-story-example";
-import { FeatureWalkthrough, FeatureStep, GuideDownload } from "@/app/guide/feature-walkthrough";
-import { GuideAppDiagram } from "@/app/guide/guide-app-diagram";
-import { CREDIT_RATES } from "@/lib/pricing";
+import { Example, Faq, Note, Q, Summary, Terms } from "@/app/guide/guide-parts";
 
 export const friendExample = "보라색 목도리를 두른 토끼 인형 ‘보라’를 주인공의 길잡이로 등장시켜 주세요. 보라가 정원 입구의 작은 문을 가리키고, 마지막에는 둘이 나란히 집으로 돌아오게 해 주세요.";
 
-<FeatureWalkthrough title="사진 속 모습에, 이야기 속 역할을 더해요" description="아이가 아끼는 토끼 인형을 예로 들어볼게요. 보라색 목도리는 그림에 참고할 특징이고, ‘정원으로 안내하는 길잡이’는 이야기 속 역할이에요." links={[["register-photo", "사진 등록"], ["add-to-story", "역할 정하기"], ["check-reference", "원고 확인"], ["illustrate-reference", "삽화로 완성"]]}>
-  <FeatureStep id="register-photo" number={1} title="친구나 인형을 사진과 함께 등록해요" visual={
-    <GuideAppDiagram step={1} action="보관함에 등록" title="이야기 자료 등록">
-      <div className="guide-diagram-card">
-        <strong>사진 추가</strong>
-        <Image src="/images/guide/reference-rabbit-photo.webp" alt="보라색 목도리를 두른 토끼 인형 사진 예시" width={224} height={224} />
-        <span className="guide-diagram-field">이름 · 보라</span>
-        <span className="guide-diagram-field">어떤 모습인가요? · 한쪽 귀가 접힌 아이보리색 토끼 인형</span>
-      </div>
-    </GuideAppDiagram>
-  }>
-    <p><strong>이야기 설정 → 이야기 더 꾸미기 → 함께할 친구와 물건</strong>에서 <strong>선택 · 등록 → 새 자료 등록</strong>을 열어요. 마이페이지의 <strong>이야기 보관함</strong>에서도 미리 등록할 수 있어요.</p>
-    <p><strong>사진 추가</strong>로 사진을 넣고, 종류와 이름, 눈에 띄는 특징을 적어요. 예를 들어 <strong>물건 · 보라</strong>로 등록하고 “한쪽 귀가 접히고 보라색 목도리를 두른 토끼 인형”이라고 설명할 수 있어요.</p>
-    <p>친구 사진은 사용할 권한이 있는 사진을 골라요. 사진 사용 동의를 확인한 뒤 <strong>보관함에 등록</strong>을 누르세요.</p>
-  </FeatureStep>
-  <FeatureStep id="add-to-story" number={2} title="오늘 동화에서 어떤 역할을 할지 정해요" visual={
-    <div className="guide-feature-note"><h4>사진과 설명을 이렇게 나눠 써요</h4><dl className="guide-edit-example">
-      <div><dt>그림에 참고할 모습</dt><dd>아이보리색 인형, 접힌 한쪽 귀, 보라색 목도리</dd></div>
-      <div><dt>이야기 속 역할</dt><dd>주인공에게 비밀 정원 입구를 알려주는 길잡이</dd></div>
-    </dl></div>
-  }>
-    <p><strong>함께할 친구와 물건</strong>에서 등록한 ‘보라’를 고르고 <strong>1개 선택 완료</strong>를 누르세요. 한 이야기에는 총 5개, 그중 사진이 있는 자료는 최대 3개까지 고를 수 있어요.</p>
-    <p>사진으로 등록한 모습은 삽화를 그리는 데 참고할 수 있어요. <strong>바라는 점</strong>에는 보라가 <em>언제 등장하고 무엇을 하는지</em> 적어 주세요.</p>
-    <div className="guide-example-paper"><h4>‘바라는 점’에 넣어볼 문장</h4><blockquote>{friendExample}</blockquote><CopyStoryExample text={friendExample} /></div>
-  </FeatureStep>
-  <FeatureStep id="check-reference" number={3} title="사진 속 소재가 줄거리에서 실제로 하는 일을 확인해요" visual={
-    <div className="guide-feature-note"><h4>완성할 원고의 한 장면</h4><blockquote>보라는 접힌 귀를 살랑 흔들며 목도리 끝으로 작은 문을 가리켰어요. 하린이는 보라가 알려준 길을 따라 정원에 들어갔어요.</blockquote></div>
-  }>
-    <p><strong>이야기 원고 만들기</strong>를 눌러 초안을 만든 뒤, <strong>이야기 확인·수정</strong>에서 등록한 인물이나 물건이 어느 페이지에 나오고 어떤 행동을 하는지 읽어 보세요.</p>
-    <p>인형이 이름만 잠깐 나오거나 원하는 장면이 빠졌다면 본문을 직접 고치거나 <strong>다시 쓰기</strong>에서 역할을 구체적으로 알려 주세요. 내용이 마음에 들면 <strong>이 원고로 다음 단계</strong>를 눌러요.</p>
-  </FeatureStep>
-  <FeatureStep id="illustrate-reference" number={4} title="사진을 참고한 삽화로 그림책을 완성해요" visual={
-    <figure className="guide-feature-note guide-feature-art"><Image src="/images/guide/reference-rabbit-story.webp" alt="보라색 목도리를 두른 토끼 인형을 안고 정원 길을 걷는 아이의 수채화 예시" width={1024} height={1024} /><figcaption>등록 사진이 삽화에 쓰이는 방식을 보여주는 설명용 예시</figcaption></figure>
-  }>
-    <p><strong>그림 만들기</strong>에서 크레딧을 확인한 뒤 완성해요. 사진 자료는 해당 자료가 등장하는 페이지의 삽화 생성에 참고되며, 원본 사진의 모습과 그림이 똑같이 표현된다고 보장되지는 않아요.</p>
-    <p>등록만 할 때는 크레딧을 쓰지 않아요. 크레딧 계정에서는 사진 자료를 실제 삽화 생성에 사용한 페이지마다 <strong>자료당 {CREDIT_RATES.reference}크레딧</strong>이 추가돼요. 시작 전 최대 사용량은 앱에서 확인할 수 있어요.</p>
-  </FeatureStep>
-</FeatureWalkthrough>
+매일 안고 자는 토끼 인형도 동화에 나올 수 있어요. 동화를 만들 때 **함께할 친구와 물건**에 사진과 이름을 등록하면, 이야기에 등장하고 그림에도 비슷한 모습으로 그려져요.
 
-<GuideDownload title="좋아하는 친구나 물건에게 동화 속 역할을 만들어 주세요" />
+<Summary items={[
+  ["등록할 수 있는 것", "친구·동물, 물건, 장소"],
+  ["한 이야기에", "5개까지. 그중 사진이 있는 자료는 3개까지 고를 수 있어요."],
+  ["드는 크레딧", "등록은 무료예요. 사진 자료는 그려지는 쪽마다 자료 하나에 10크레딧이 더 들어요."],
+  ["사진이 없다면", "글로만 등록해도 이야기에는 나와요. 다만 모습은 달라질 수 있어요."],
+]} />
+
+여기서는 보라색 목도리를 두른 토끼 인형 ‘보라’를 예로 들게요.
+
+## 1. 인형이나 친구 등록하기
+
+1. 홈에서 **새 동화 만들기**를 누르고 주인공과 동화 주제를 골라요.
+2. **이야기 더 꾸미기**에서 **함께할 친구와 물건**을 열고 **새 자료 등록**을 눌러요.
+3. 종류를 고르고 이름과 모습을 적어요.
+4. **사진 추가**로 사진을 넣고 **보관함에 등록**을 눌러요.
+
+‘보라’는 이렇게 적었어요.
+
+<Terms rows items={[
+  ["종류", "물건"],
+  ["이름", "보라"],
+  ["어떤 모습인가요?", "한쪽 귀가 접힌 아이보리색 토끼 인형. 보라색 목도리를 둘렀어요."],
+]} />
+
+사진은 넣지 않아도 되지만, 넣으면 그림에 더 비슷하게 나와요. 한 장에 12MB 이하여야 해요.
+
+<Note title="친구 사진을 쓸 때">
+
+다른 아이가 나온 사진은 그 아이 보호자에게 허락을 받은 것만 쓰세요. 등록할 때 사용 권한이 있는 사진인지, 그림을 그리는 OpenAI로 전달해도 되는지 동의를 받아요.
+
+</Note>
+
+한 번 등록한 자료는 마이페이지의 **이야기 보관함**에 남아요. 다음 동화를 만들 때 다시 등록할 필요 없이 고르기만 하면 돼요.
+
+## 2. 이야기에서 맡을 역할 정하기
+
+등록한 자료를 고르고 **선택 완료**를 누르세요. 한 이야기에 5개까지, 그중 사진이 있는 자료는 3개까지 고를 수 있어요.
+
+사진과 글은 하는 일이 달라요. 사진은 **어떻게 생겼는지**를 알려 주고, 이야기에서 **무엇을 하는지**는 글로 알려 줘야 해요.
+
+<Terms items={[
+  ["사진과 설명이 알려 주는 것", "아이보리색 인형, 접힌 한쪽 귀, 보라색 목도리"],
+  ["‘바라는 점’에 적어 줄 것", "주인공에게 비밀 정원 입구를 알려 주는 길잡이"],
+]} />
+
+역할을 적지 않으면 이름만 잠깐 나오고 지나갈 수 있어요. **바라는 점**에 언제 등장해서 무엇을 하는지 적어 주세요.
+
+<Example label="‘바라는 점’에 넣어 볼 문장" text={friendExample} />
+
+## 3. 원고에서 확인하기
+
+**이야기 원고 만들기**를 눌러 원고를 받은 뒤, 등록한 인형이나 친구가 **몇 쪽에 나오고 무엇을 하는지** 읽어 보세요. 이런 장면이 있으면 잘 들어간 거예요.
+
+> 보라는 접힌 귀를 살랑 흔들며 목도리 끝으로 작은 문을 가리켰어요. 하린이는 보라가 알려 준 길을 따라 정원에 들어갔어요.
+
+이름만 나오고 하는 일이 없거나 원하는 장면이 빠졌다면, 글을 눌러 직접 고치거나 **다시 쓰기**에서 역할을 더 구체적으로 적어 주세요. 다시 쓰기는 세 번까지 쓸 수 있고 크레딧이 들지 않아요.
+
+## 4. 그림으로 완성하기
+
+원고가 마음에 들면 **이 원고로 다음 단계**를 누르고 책 종류를 골라요. 사진으로 등록한 자료는 그 자료가 나오는 쪽의 그림을 그릴 때 참고해요.
+
+사진 자료를 쓰면 크레딧이 조금 더 들어요. 자료 하나가 그려지는 쪽마다 10크레딧이에요.
+
+<Terms rows items={[
+  ["5쪽 그림책", "150크레딧"],
+  ["인형 사진 1개가 5쪽 모두에 나올 때", "최대 50크레딧 추가"],
+  ["합계", "최대 200크레딧"],
+]} />
+
+시작하기 전에 **그림 만들기 시작** 버튼에 ‘최대 ○○ 크레딧’으로 미리 보여요. 인형이 나오지 않는 쪽은 더하지 않으니 실제로는 이보다 적게 들 수 있어요.
+
+<Note>
+
+사진을 참고해 그리지만 원본과 똑같이 그려지지는 않아요. 색, 무늬, 목도리처럼 눈에 띄는 특징을 ‘어떤 모습인가요?’ 칸에 글로도 적어 두면 더 비슷하게 나와요.
+
+</Note>
+
+## 자주 묻는 질문
+
+<Faq>
+  <Q q="사진이 없어도 등록할 수 있나요?">
+    <p>네. 이름과 모습을 글로만 적어도 돼요. 이야기에는 나오지만 그림 속 모습은 실제와 다를 수 있어요. 글로만 등록한 자료에는 크레딧이 더 들지 않아요.</p>
+  </Q>
+  <Q q="등록만 해도 크레딧이 드나요?">
+    <p>아니요. 등록할 때는 크레딧을 쓰지 않아요. 사진 자료를 넣어 그림을 만들 때만 더 들어요.</p>
+  </Q>
+  <Q q="집이나 놀이터 같은 장소도 넣을 수 있나요?">
+    <p>네. 종류에서 장소를 고르면 돼요. 할머니 댁 마당처럼 아이에게 익숙한 곳을 이야기의 배경으로 쓸 수 있어요.</p>
+  </Q>
+</Faq>

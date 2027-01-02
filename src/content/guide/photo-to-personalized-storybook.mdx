@@ -1,131 +1,130 @@
 ---
 title: "아이 사진 한 장으로 맞춤 그림책 만드는 법"
-description: "KidStory 앱에서 캐릭터를 만들고, 이야기 주제를 고르고, 제목과 각 페이지를 직접 고쳐 그림책을 완성하는 순서를 보여드려요."
-tags: ["맞춤 동화", "앱 사용법"]
+description: "사진으로 캐릭터를 만들고, 원고를 먼저 읽어 본 뒤 그림책으로 완성하기까지. 눌러야 할 버튼과 드는 크레딧을 순서대로 정리했어요."
+tags: ["앱 사용법"]
 author: "KidStory"
 date: "2026-12-13"
+updated: "2027-01-02"
 ---
 
-import Image from "next/image";
-import { ArrowUpRight } from "lucide-react";
-import { AndroidDownload } from "@/components/landing/android-download";
-import { AppStoreDownload } from "@/components/landing/app-store-download";
-import { GuideScreen, HabitSettingsScreen } from "@/app/guide/guide-screen";
-import { CharacterGuideCarousel } from "@/app/guide/character-guide-carousel";
-import { GuideStorySettings, GuideManuscript, GuideIllustration } from "@/app/guide/guide-app-diagram";
-import { CopyStoryExample } from "@/app/guide/copy-story-example";
-import { CREDIT_RATES } from "@/lib/pricing";
+import { ArtStyles, Example, Faq, Note, Q, Shot, Shots, StoryCosts, Summary, Terms } from "@/app/guide/guide-parts";
+import { GuideIllustration, GuideManuscript } from "@/app/guide/guide-app-diagram";
 
-export const storyExample = "숲에서 길을 잃은 아기 공룡이 가족을 찾는 이야기로 만들어 주세요. 주인공이 공룡과 함께 발자국을 따라가고, 마지막에는 다 같이 저녁을 먹으며 끝내 주세요.";
+export const wishExample = "숲에서 길을 잃은 아기 공룡이 가족을 찾는 이야기로 만들어 주세요. 주인공이 공룡과 함께 발자국을 따라가고, 마지막에는 다 같이 저녁을 먹으며 끝내 주세요.";
 
-<section className="guide-steps" id="making-a-book" aria-labelledby="guide-steps-title">
-  <div className="guide-shell">
-    <header className="guide-section-heading">
-      <h2 id="guide-steps-title">동화 한 권을 만드는 순서</h2>
-      <p>주인공을 고르는 순간부터 제목과 문장을 직접 고치고 책장을 넘기기까지, 앱 화면을 따라가 보세요.</p>
-    </header>
-    <nav className="guide-flow-nav" aria-label="동화 만드는 순서">
-      <a href="#make-character">캐릭터</a>
-      <a href="#choose-story">이야기 설정</a>
-      <a href="#edit-manuscript">원고 편집</a>
-      <a href="#make-illustrations">그림 만들기</a>
-      <a href="#read-story">완성된 책 읽기</a>
-    </nav>
-    <ol className="guide-flow">
-      <li id="make-character">
-        <div className="guide-flow-copy">
-          <span className="guide-step-number" aria-hidden="true">1</span>
-          <h3>사진으로 우리 아이<br />캐릭터 만들기</h3>
-          <p>아이 상세 화면에서 <strong>동화 속 우리 아이</strong>를 열어요. 등록한 사진이 없다면 <strong>사진 등록하기</strong>를, 다른 사진을 쓰고 싶다면 <strong>다른 사진으로 바꾸기</strong>를 눌러요.</p>
-          <p>얼굴과 머리 모양이 잘 보이는 사진 한 장을 골라 보세요. 사진 사용 안내를 확인한 뒤 <strong>캐릭터 그리기</strong>를 누르면 사진을 참고해 따뜻한 수채화 캐릭터를 만들어요. 새 모습을 추가할 때는 <strong>이 사진으로 그리기</strong>로 표시돼요.</p>
-          <p>완성된 정면 그림과 표정을 살펴보고 <strong>이 모습으로 정하기</strong>를 눌러요. 이때 고른 캐릭터가 다음 동화부터 주인공으로 나와요. 바로 만들고 싶다면 <strong>이 캐릭터로 동화 만들기</strong>를 누르면 됩니다.</p>
-          <p className="guide-flow-note">옆의 화면을 오른쪽으로 넘기면 사진 등록부터 대표 캐릭터 선택까지 볼 수 있어요.</p>
-        </div>
-        <CharacterGuideCarousel />
-      </li>
-      <li id="choose-story">
-        <div className="guide-flow-copy">
-          <span className="guide-step-number" aria-hidden="true">2</span>
-          <h3>주인공을 고르고<br />이야기 뼈대 잡기</h3>
-          <p>만든 캐릭터에서 <strong>이 캐릭터로 동화 만들기</strong>를 누르세요. 홈에서 들어왔다면 <strong>이 아이로 다음 단계</strong>를 눌러 이야기 설정을 열어요.</p>
-          <p><strong>동화 주제</strong>에는 아이가 좋아하는 것부터 넣어요. 예를 들어 ‘공룡’과 ‘숲’을 고른 뒤, <strong>이야기 길이</strong>에서 5쪽을 선택해 보세요.</p>
-          <p><strong>이야기 더 꾸미기</strong>에서는 습관, 함께할 친구나 물건, 원하는 이야기 분위기를 더할 수 있어요. 준비되면 <strong>이야기 원고 만들기</strong>를 눌러요.</p>
-          <div className="guide-example-paper">
-            <h4>‘바라는 점’에 넣어볼 문장</h4>
-            <blockquote>{storyExample}</blockquote>
-            <CopyStoryExample text={storyExample} />
-          </div>
-        </div>
-        <div className="guide-settings-capture">
-          <HabitSettingsScreen />
-          <details className="guide-character-app">
-            <summary>동화 주제와 이야기 길이 설정 보기</summary>
-            <GuideStorySettings />
-          </details>
-        </div>
-      </li>
-      <li id="edit-manuscript">
-        <div className="guide-flow-copy">
-          <span className="guide-step-number" aria-hidden="true">3</span>
-          <h3>그림을 그리기 전에<br />제목과 문장을 직접 고치기</h3>
-          <p><strong>이야기 확인·수정</strong>에서 제목과 각 페이지를 읽어 보세요. 고치려는 문장이나 옆의 <strong>연필 버튼</strong>을 누르면 그 자리에서 수정할 수 있어요.</p>
-          <dl className="guide-edit-example">
-            <div><dt>초안</dt><dd>하린이는 무서워서 한 걸음 뒤로 물러났어요.</dd></div>
-            <div><dt>직접 고친 문장</dt><dd>하린이는 아기 공룡의 눈을 바라보고 조용히 인사했어요.</dd></div>
-          </dl>
-          <p>문장 몇 개만 바꿀 때는 직접 고치고 <strong>수정 내용 저장</strong>을 눌러요. 이야기 전체의 분위기를 바꾸고 싶으면 <strong>다시 쓰기</strong>에서 원하는 점을 AI에 요청할 수 있어요. 이전 원고가 있다면 <strong>되돌리기</strong>로 돌아갈 수 있어요.</p>
-          <p className="guide-flow-note">제목과 마지막 문장까지 마음에 들면 <strong>이 원고로 다음 단계</strong>를 누르세요. 이 단계에서는 원고 분량이 유지돼요.</p>
-        </div>
-        <GuideManuscript />
-      </li>
-      <li id="make-illustrations">
-        <div className="guide-flow-copy">
-          <span className="guide-step-number" aria-hidden="true">4</span>
-          <h3>삽화와 낭독을 고르고<br />원고를 그림책으로 만들기</h3>
-          <p>수채화 삽화로 읽는 <strong>그림책</strong>과 고화질 삽화에 음성 읽어주기가 더해지는 <strong>낭독 그림책</strong> 중 골라요.</p>
-          <p>화면에 표시된 크레딧을 확인하고 <strong>그림 만들기 시작</strong>을 눌러요. 이야기를 더 고치고 싶다면 그리기 전에 <strong>원고 다시 보기</strong>로 돌아갈 수 있어요.</p>
-          <p className="guide-flow-note">그리기 시작하면 그때 확인한 제목과 본문으로 책이 만들어져요. 앱을 나가도 작업은 계속되고, 완성되면 알림으로 알려줘요.</p>
-        </div>
-        <GuideIllustration />
-      </li>
-      <li id="read-story">
-        <div className="guide-flow-copy">
-          <span className="guide-step-number" aria-hidden="true">5</span>
-          <h3>완성된 그림책을 열고<br />아이와 함께 읽기</h3>
-          <p>완성 알림을 누르거나 <strong>내 동화</strong>에서 만든 책을 열어요. 페이지를 넘기면서 직접 고친 문장이 삽화와 어떻게 어우러졌는지 함께 읽어 보세요.</p>
-          <p className="guide-flow-note">책을 덮기 전에 “다음 이야기에서는 어디에 가보고 싶어?” 하고 물어보면 다음 동화의 주제를 정하기 좋아요.</p>
-        </div>
-        <GuideScreen src="/images/landing/screens/iphone_reader_p1.webp" alt="완성된 그림책의 삽화와 페이지 본문을 보여주는 KidStory 읽기 화면" caption="완성된 KidStory 그림책의 읽기 화면" />
-      </li>
-    </ol>
-  </div>
-</section>
+준비할 것은 아이 사진 한 장이에요. 사진으로 캐릭터를 만들고, 주제를 고르고, 원고를 읽어 본 다음 그림을 입히면 우리 아이가 주인공인 그림책 한 권이 돼요. 캐릭터와 원고까지는 무료라서, 이야기가 마음에 드는지 확인한 뒤에 크레딧을 쓸 수 있어요.
 
-<section className="guide-shell guide-cost" id="first-book-cost" aria-labelledby="guide-cost-title">
-  <header className="guide-section-heading">
-    <h2 id="guide-cost-title">첫 그림책에는<br />얼마나 필요할까요?</h2>
-    <p>캐릭터를 새로 만들고 일반 삽화로 5페이지를 만드는 경우예요. 이야기에 추가하는 참고 사진은 제외했어요.</p>
-  </header>
-  <div className="guide-receipt">
-    <dl>
-      <div><dt>캐릭터 만들기</dt><dd>{CREDIT_RATES.character} 크레딧</dd></div>
-      <div><dt>일반 그림책 · 5페이지</dt><dd>{CREDIT_RATES.normal * 5} 크레딧</dd></div>
-      <div className="guide-receipt-total"><dt>총 사용 크레딧</dt><dd>{CREDIT_RATES.character + CREDIT_RATES.normal * 5} 크레딧</dd></div>
-    </dl>
-    <p>사용량은 옵션에 따라 달라요. 만들기 전에 앱에서 확인해 주세요.</p>
-  </div>
-</section>
+<Summary items={[
+  ["준비물", "아이 혼자 나온 정면 사진 한 장"],
+  ["걸리는 시간", "캐릭터 1~2분, 그림은 몇 분. 기다리는 동안 앱을 나가 있어도 돼요."],
+  ["드는 크레딧", "첫 캐릭터와 원고는 무료. 그림은 5쪽 그림책 기준 150크레딧이에요."],
+  ["만드는 순서", "캐릭터 → 주제와 길이 → 원고 확인 → 그림 만들기 → 읽기"],
+]} />
 
-<section className="guide-shell guide-cta" id="story-download" aria-labelledby="story-download-title">
-  <div className="guide-cta-inner">
-    <div className="guide-cta-copy">
-      <h2 id="story-download-title">오늘 밤엔<br />우리 아이 이야기를 읽어요</h2>
-      <div className="guide-store-links">
-        <AppStoreDownload><span><small>iPhone · iPad</small>App Store</span><ArrowUpRight size={17} aria-hidden="true" /></AppStoreDownload>
-        <AndroidDownload />
-      </div>
-      <p>명작 동화 무료 읽기 · 맞춤 동화 제작은 크레딧 사용</p>
-    </div>
-    <Image src="/images/landing/download-cards.webp" alt="" width={1440} height={864} sizes="(max-width: 760px) 90vw, 580px" />
-  </div>
-</section>
+## 1. 사진으로 캐릭터 만들기
+
+동화에 나올 아이의 모습을 먼저 만들어요. 한 번 만들어 두면 다음 동화에도 같은 모습으로 나와요.
+
+1. 홈에 있는 **캐릭터 만들기** 카드를 눌러 **동화 속 우리 아이** 화면을 열어요.
+2. **사진 등록하기**를 눌러 사진을 고르세요. 이미 등록한 사진이 있으면 **다른 사진으로 바꾸기**로 바꿀 수 있어요.
+3. 그림체를 골라요. 여기서 고른 그림체로 캐릭터와 동화 속 모든 장면이 그려져요.
+4. 사진을 보내는 데 동의하고 **무료로 캐릭터 그리기**를 누르세요.
+
+<Note title="사진은 이렇게 고르세요">
+
+앱에서는 **아이 혼자 나온, 웃지 않은 정면 사진**이 가장 닮게 나온다고 안내해요. 첫 캐릭터만 무료이고 새로 그릴 때는 40크레딧이 드니, 처음에 사진을 잘 골라 두는 편이 좋아요.
+
+</Note>
+
+그림체는 다섯 가지예요. 이름을 누르거나 그림을 옆으로 넘기면 미리 볼 수 있어요.
+
+<ArtStyles />
+
+1~2분 뒤 얼굴, 전신, 여러 표정이 그려져요. 마음에 들면 **이 모습으로 정하기**를 눌러 대표 모습으로 정하세요. 대표로 정한 모습이 다음 동화부터 주인공으로 나와요.
+
+<Shot src="/images/landing/screens/iphone_character_select.webp" alt="완성된 캐릭터가 대표로 표시되어 있고, 아래에 옷 바꾸기, 시트 보기, 이 캐릭터로 동화 만들기 버튼이 있는 화면" caption="캐릭터를 만든 뒤의 ‘동화 속 우리 아이’ 화면이에요. (실제 앱 화면)" />
+
+사진은 캐릭터와 동화 그림을 그릴 때만 쓰이고, 그림을 그리는 OpenAI(미국)로 전송돼요. 동의는 한 번만 하면 되고 설정에서 철회할 수 있어요. 자세한 내용은 [개인정보처리방침](/privacy)에 있어요.
+
+## 2. 주제와 길이 정하기
+
+홈에서 **새 동화 만들기**를 누르고 주인공을 고른 뒤 **이 아이로 다음 단계**를 누르세요. 캐릭터 화면의 **이 캐릭터로 동화 만들기**로 들어와도 같은 화면이 열려요.
+
+- **동화 주제** — 아이를 등록할 때 적은 관심사가 먼저 들어가 있어요. 빼거나 직접 더할 수 있고, 2~3개일 때 이야기가 가장 매끄러워요.
+- **이야기 길이** — 5쪽부터 8쪽까지 고를 수 있어요. 기본은 5쪽이고, 길수록 그림과 만드는 시간, 크레딧이 함께 늘어요.
+- **이야기 더 꾸미기** — 넣고 싶을 때만 쓰는 선택 항목이에요. 주제만 골라도 동화는 만들어져요.
+
+<Shot src="/images/guide/story-options-app.webp" alt="이야기 길이를 5쪽에서 8쪽까지 고르는 칸과, 습관 고치기, 함께할 친구와 물건, 바라는 점이 있는 이야기 더 꾸미기 카드" caption="이야기 길이와 ‘이야기 더 꾸미기’ 화면이에요. (실제 앱 화면)" width={590} height={985} />
+
+이야기 더 꾸미기에는 세 가지가 있어요.
+
+- **습관 고치기** — 양치나 정리 같은 습관을 이야기 속에서 연습해요. [습관 동화 만드는 법](/guide/habit-story)에서 자세히 다뤄요.
+- **함께할 친구와 물건** — 아끼는 인형이나 친구를 등장시켜요. [인형과 친구를 등장시키는 법](/guide/friends-and-objects)을 참고하세요.
+- **바라는 점** — 분위기나 줄거리를 글로 적어요.
+
+바라는 점은 막연한 분위기보다 **누가 무엇을 하고 어떻게 끝나는지**를 적을수록 원하는 이야기에 가까워져요.
+
+<Example label="‘바라는 점’에 넣어 볼 문장" text={wishExample} />
+
+다 골랐으면 **이야기 원고 만들기**를 누르세요. 원고를 만드는 데는 크레딧이 들지 않아요. 하루(24시간)에 10개까지 만들 수 있어요.
+
+## 3. 원고 읽고 고치기
+
+**이야기 확인·수정** 화면에 제목과 쪽별 글이 나와요. 그림을 그리기 시작하면 원고를 고칠 수 없으니, 이 단계에서 끝까지 읽어 보세요.
+
+<GuideManuscript />
+
+고치는 방법은 두 가지예요.
+
+- **직접 고치기** — 제목이나 글을 누르면 그 자리에서 고칠 수 있어요. 다 고쳤으면 **수정 내용 저장**을 누르세요.
+- **다시 쓰기** — 이야기 전체를 다시 받아요. 세 번까지 쓸 수 있고 크레딧은 들지 않아요. ‘더 짧고 간결하게’, ‘더 신나고 재미있게’, ‘대사를 더 많이’, ‘교훈은 자연스럽게’ 가운데 고르거나 바라는 점을 직접 적으면 돼요. 다시 쓴 원고가 마음에 들지 않으면 **되돌리기**로 이전 원고로 돌아가요.
+
+문장 한두 개만 어색할 때는 직접 고치는 쪽이 빨라요.
+
+<Terms highlight items={[
+  ["처음 받은 문장", "하린이는 무서워서 한 걸음 뒤로 물러났어요."],
+  ["직접 고친 문장", "하린이는 아기 공룡의 눈을 바라보고 조용히 인사했어요."],
+]} />
+
+제목과 마지막 문장까지 마음에 들면 **이 원고로 다음 단계**를 누르세요.
+
+## 4. 책 종류 고르고 그림 만들기
+
+어떤 책으로 만들지 고르는 단계예요. 크레딧은 여기서 처음 쓰여요.
+
+<GuideIllustration />
+
+- **그림책** — 캐릭터와 같은 그림체로 삽화를 그려요. 쪽당 30크레딧이에요.
+- **낭독 그림책** — 고화질 삽화에 목소리로 읽어 주는 낭독이 더해져요. 쪽당 50크레딧이에요.
+
+<StoryCosts />
+
+쓸 크레딧은 **그림 만들기 시작** 버튼에 미리 보여요. 누르고 나면 몇 분 걸리는데, 앱을 나가 있어도 계속 그려지고 완성되면 알림이 와요. 원고를 더 고치고 싶으면 누르기 전에 **원고 다시 보기**로 돌아가세요.
+
+## 5. 완성된 책 읽기
+
+완성 알림을 누르거나 **내 동화**에서 책을 열어요. 낭독 그림책은 표지의 **낭독으로 듣기**를 누르면 처음부터 읽어 줘요.
+
+<Shots>
+  <Shot src="/images/landing/screens/iphone_library.webp" alt="완성한 그림책 표지가 놓여 있고 읽기 버튼이 있는 내 동화 화면" caption="만든 책은 ‘내 동화’에 모여요. (실제 앱 화면)" />
+  <Shot src="/images/landing/screens/iphone_reader_p1.webp" alt="바위에 앉은 아이 삽화 아래에 동화 본문이 적힌 읽기 화면" caption="책을 펼친 읽기 화면이에요. (실제 앱 화면)" />
+</Shots>
+
+읽어 줄 때 어떤 말을 건네면 좋을지는 [잠자리 동화 질문 5가지](/guide/bedtime-questions)에 정리해 두었어요.
+
+## 자주 묻는 질문
+
+<Faq>
+  <Q q="첫 동화는 무료인가요?">
+    <p>첫 캐릭터와 원고까지는 무료이고, 그림을 만들 때 크레딧이 들어요. 5쪽 그림책 한 권은 150크레딧이에요. 크레딧 가격은 <a href="/#pricing">이용 요금</a>에서 볼 수 있어요.</p>
+  </Q>
+  <Q q="원고가 마음에 들지 않으면 크레딧이 나가나요?">
+    <p>아니요. 원고 만들기와 다시 쓰기에는 크레딧이 들지 않아요. 그림 만들기 시작을 누르기 전까지는 크레딧을 쓰지 않아요.</p>
+  </Q>
+  <Q q="캐릭터를 다시 만들고 싶어요.">
+    <p>캐릭터 화면에서 새로운 모습 만들기를 누르면 돼요. 무료는 계정당 처음 한 번이고, 그 뒤로는 40크레딧이 들어요. 그리다가 실패한 경우에는 크레딧을 돌려줘요.</p>
+  </Q>
+  <Q q="그림을 만드는 동안 앱을 켜 두어야 하나요?">
+    <p>아니요. 앱을 나가도 계속 그려지고, 완성되면 알림으로 알려 줘요.</p>
+  </Q>
+</Faq>

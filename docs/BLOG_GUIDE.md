@@ -12,9 +12,36 @@
 ## 글 작성
 
 - 글당 MDX 파일 하나를 기본 단위로 쓴다. 파일명은 짧은 영문 슬러그로 정한다.
-- 머리말에는 제목, 설명, 태그, 작성자를 넣는다. 발행일은 실제 공개일에 채우고, 내용이 바뀌면 실제 수정일을 반영한다.
+- 머리말에는 제목(`title`), 설명(`description`), 태그(`tags`), 작성자(`author`)를 넣는다. 발행일(`date`)은 실제 공개일에 채우고, 내용이 바뀌면 실제 수정일을 `updated`에 적는다. 글 머리와 사이트맵, 검색용 정보에 함께 반영된다.
 - 첫 문단에 보호자가 찾는 답을 제시하고, 그날 바로 써볼 질문·문장·방법을 넣는다. 가격, 무료 이용 범위, 기능은 공개 사이트 또는 앱의 현재 안내와 대조한다.
 - [가이드 MDX 폴더](../src/content/guide/)에서 본문을 준비하고, 공개 전에 구현된 블로그 미리보기에서 목록과 본문을 확인한다.
+
+### 본문은 글로 쓴다
+
+가이드는 랜딩 페이지가 아니라 읽는 글이다. 본문은 보통의 마크다운(문단, `##` 제목, 목록, 굵은 글씨, 링크)으로 쓰고, 화면 구역이나 카드를 직접 짜 넣지 않는다.
+
+- 첫 문단 바로 아래에 `<Summary>`(한눈에 보기)를 둔다. 준비물·비용·순서처럼 바쁜 보호자가 이것만 읽어도 되는 내용을 넣는다.
+- 큰 단락은 `## 1. 제목`처럼 쓴다. `##` 제목이 글 옆의 목차가 되고, 읽는 데 걸리는 시간도 본문에서 자동으로 계산된다([remark-guide-outline](../src/content/guide/remark-guide-outline.mjs)).
+- 앱에서 누르는 버튼과 화면 이름은 **굵게** 쓰고, 앱에 보이는 글자와 똑같이 적는다.
+- 태그는 목록의 주제 고르기에 그대로 쓰인다. 새 태그를 만들기 전에 기존 태그(`앱 사용법`, `생활 습관`, `읽어주기`)에 맞는지 먼저 본다.
+- 사이트 안의 다른 글·화면은 `/guide/…`, `/stories`처럼 경로로 링크한다.
+
+필요할 때만 끼워 쓰는 조각은 [guide-parts.tsx](../src/app/guide/guide-parts.tsx)에 있다. 조각은 앞뒤에 빈 줄을 두고 쓴다.
+
+| 조각 | 쓰임 |
+| --- | --- |
+| `<Summary items={[["준비물", "…"]]} />` | 글 맨 앞의 요약 |
+| `<Note title="…">` | 본문에서 한 발 비켜난 도움말·주의 |
+| `<Example label="…" text={…} />` | 앱에 그대로 붙여 넣어 볼 문장(복사 버튼) |
+| `<Terms items={…} />` | 고치기 전·후 문장 비교(`highlight`), 이름–값 표(`rows`) |
+| `<Shot>` / `<Shots>` | 휴대전화 화면 한 장 / 여러 장 |
+| `<Picture>` | 본문 속 그림 한 장 |
+| `<ArtStyles />` | 그림체 다섯 가지 |
+| `<Talk child="…" adult="…" />` | 아이의 한마디와 어른이 이어 줄 말 |
+| `<Faq>` + `<Q q="…">` | 자주 묻는 질문 |
+| `<StoryCosts />` | 쪽수별 크레딧 표([pricing.ts](../src/lib/pricing.ts)의 값) |
+
+크레딧 숫자를 본문에 직접 적었다면 요금이 바뀔 때 [pricing.ts](../src/lib/pricing.ts)와 함께 글도 고친다.
 
 ## 발행 직전
 
@@ -24,10 +51,10 @@
 
 ## 로컬 미리보기
 
-`npm ci`로 프로젝트 의존성을 설치하고 `npm run dev`를 실행한 뒤 `/guide`를 연다. 현재 `/guide`는 발행일이 지정된 가이드의 목록이다. 각 글 하단에서 관련 동화 가이드를 열 수 있다. [가이드 설정](../src/content/guide/posts.ts)에서 슬러그와 대표 이미지를 관리한다. 글 제목과 공유용 설명은 MDX 머리말에서 가져온다.
+`npm ci`로 프로젝트 의존성을 설치하고 `npm run dev`를 실행한 뒤 `/guide`를 연다. 현재 `/guide`는 발행일이 지정된 가이드의 목록이고, 맨 위에는 처음 온 보호자에게 먼저 권하는 글(`STARTER_SLUG`)이 크게 보인다. 각 글 하단에서 다른 글을 열 수 있다. [가이드 설정](../src/content/guide/posts.ts)에서 슬러그와 대표 그림(16:9로 잘려 보인다)을 관리한다. 글 제목과 공유용 설명은 MDX 머리말에서 가져온다.
 
 초안 검토 중인 가이드 경로는 검색 색인 대상에서 제외한다. 발행일이 정해지고 검토가 끝난 글을 공개할 때 랜딩 메뉴, 사이트맵, 색인 설정을 함께 반영한다.
 
 ## 앱 사용 가이드의 화면 근거
 
-동화 제작 가이드는 [KidStory Flutter](https://github.com/SKHyena/kidstory-flutter)의 `docs/spec.md`와 `lib/views/character_sheet_page.dart`, `lib/views/story_create_page.dart`, `lib/views/story_draft_page.dart`에서 버튼 이름과 동작을 확인한다. 캡처본은 실제 앱 화면으로, 코드에 맞춰 만든 설명용 구성도는 구성도로 표기한다.
+동화 제작 가이드는 [KidStory Flutter](https://github.com/SKHyena/kidstory-flutter)의 `docs/spec.md`와 `lib/views/character_sheet_page.dart`, `lib/views/story_create_page.dart`, `lib/views/story_draft_page.dart`에서 버튼 이름과 동작을 확인한다. 캡처본은 실제 앱 화면으로, 코드에 맞춰 만든 설명용 구성도([guide-app-diagram.tsx](../src/app/guide/guide-app-diagram.tsx))는 구성도로 표기한다. 버튼 이름은 개발 중인 코드가 아니라 스토어에 출시된 버전을 기준으로 적는다.

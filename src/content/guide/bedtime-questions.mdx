@@ -1,40 +1,70 @@
 ---
-title: "아이 잠자리 동화 읽어주기, 대화를 시작하는 질문 5가지"
-description: "잠자리에서 동화를 읽어주며 그림을 살펴보고 다음 장면을 상상해 보세요. 아이의 짧은 대답에 이어 건넬 말까지 다섯 가지 대화 예시로 소개합니다."
-tags: ["잠자리 동화", "그림책 읽기"]
+title: "잠자리 동화 읽어 줄 때 아이에게 건네는 질문 5가지"
+description: "그림을 볼 때, 책장을 넘기기 전에, 책을 덮을 때 건넬 수 있는 질문 다섯 가지와 아이의 짧은 대답에 이어 줄 말을 예시로 정리했어요."
+tags: ["읽어주기"]
 author: "KidStory"
 date: "2026-12-27"
+updated: "2027-01-02"
 ---
 
-import Link from "next/link";
-import { FeatureWalkthrough, FeatureStep, GuideDownload } from "@/app/guide/feature-walkthrough";
+import { Summary, Talk } from "@/app/guide/guide-parts";
 
-<FeatureWalkthrough title="오늘 밤엔 한 가지만 골라 보세요" description="아이가 토끼 인형을 안고 정원으로 나서는 장면을 예로 들어 볼게요. 아이가 이야기에 푹 빠져 있으면 그대로 읽어 주고, 먼저 말을 걸어올 때 잠깐 책장을 멈춰도 좋아요." links={[["picture", "그림 보기"], ["choice", "주인공 되기"], ["next", "다음 장면"], ["today", "오늘 하루"], ["tomorrow", "내일의 모험"]]}>
-  <FeatureStep id="picture" number={1} title="이 그림에서 뭐가 제일 마음에 들어?" visual={<div className="guide-flow-copy"><p>“토끼 귀!”</p><p className="guide-flow-note">“한쪽 귀가 살짝 접혔네. 나도 손으로 이렇게 접어 볼래.”</p></div>}>
-    <p>아이가 그림 구석의 작은 물건을 고르면 그쪽으로 눈을 옮겨 보세요. 말없이 가리키기만 해도 보이는 모양을 한마디 들려주세요.</p>
-  </FeatureStep>
-  <FeatureStep id="choice" number={2} title="네가 주인공이라면 토끼랑 어디로 갈래?" visual={<div className="guide-flow-copy"><p>“이불 속으로!”</p><p className="guide-flow-note">“그럼 우리 이불 한쪽을 살짝 들어서 토끼가 들어올 문을 만들어 주자.”</p></div>}>
-    <p>주인공이 길을 떠날 때 물어보세요. 고르기 어려워하면 “꽃밭으로 갈까, 나무 밑으로 갈까?” 하고 두 곳을 짚어 주세요.</p>
-  </FeatureStep>
-  <FeatureStep id="next" number={3} title="다음 장에선 무슨 일이 생길까?" visual={<div className="guide-flow-copy"><p>“목도리가 날아가!”</p><p className="guide-flow-note">“휘리릭, 바람이 불었구나. 그럼 목도리가 어디에 내려앉을지 같이 볼까?”</p></div>}>
-    <p>책장을 넘기기 직전에 잠깐 기다려 보세요. 책에 다른 장면이 나오면 “우리 이야기에서는 목도리가 날아갔고, 책에서는 토끼가 꼭 잡았네” 하고 두 이야기를 나란히 들려주세요.</p>
-  </FeatureStep>
-  <FeatureStep id="today" number={4} title="오늘 너도 토끼처럼 누군가를 기다린 적 있어?" visual={<div className="guide-flow-copy"><p>“응, 그네 탈 때.”</p><p className="guide-flow-note">“맞아. 네 차례가 올 때까지 우리 같이 발로 모래에 동그라미를 그렸지.”</p></div>}>
-    <p>토끼가 친구를 기다리는 장면이라면 오늘 있었던 비슷한 일을 떠올려 보세요. 아이가 “몰라” 하면 어른이 먼저 “나는 오늘 버스를 기다렸어” 하고 짧게 이야기해도 좋아요.</p>
-  </FeatureStep>
-  <FeatureStep id="tomorrow" number={5} title="내일은 토끼랑 어떤 모험을 떠나고 싶어?" visual={<div className="guide-flow-copy"><p>“달까지 날아갈 거야.”</p><p className="guide-flow-note">“그럼 내일 이야기는 ‘토끼가 달로 가는 표를 두 장 샀어요’로 시작하자. 오늘은 토끼도 우리도 잘 자.”</p></div>}>
-    <p>책을 덮을 때 다음 이야기의 첫 문장을 함께 정해 보세요. 벌써 눈이 감긴다면 질문은 내일로 미루고 “오늘은 여기까지 읽자” 하고 마무리해 주세요.</p>
-  </FeatureStep>
-</FeatureWalkthrough>
+잠자리에서 동화를 읽어 줄 때 질문은 하룻밤에 하나면 충분해요. 아이가 이야기에 빠져 있으면 그대로 읽어 주고, 아이가 먼저 말을 걸거나 그림을 가리킬 때 잠깐 멈추면 돼요. 아래 다섯 가지 가운데 오늘 밤 쓸 것 하나만 골라 보세요.
 
-<section className="guide-shell guide-cost" aria-labelledby="guide-cost-title">
-  <header className="guide-section-heading">
-    <h2 id="guide-cost-title">내일 읽을 동화를 고를 때</h2>
-  </header>
-  <div className="guide-flow-copy">
-    <p>KidStory에서는 명작 동화 읽기와 첫 캐릭터 만들기가 무료예요. 오늘 떠올린 모험을 맞춤 동화로 만들 때는 유료 크레딧을 사용해요.</p>
-    <p><Link className="underline underline-offset-4" href="/guide/friends-and-objects">좋아하는 인형을 동화에 넣는 방법 보기</Link></p>
-  </div>
-</section>
+<Summary items={[
+  ["언제", "아이가 먼저 말을 걸거나 그림을 가리킬 때"],
+  ["몇 개", "하룻밤에 하나"],
+  ["대답이 없으면", "어른이 먼저 짧게 말해 줘요."],
+  ["졸려 하면", "질문은 내일로 미루고 책을 덮어요."],
+]} />
 
-<GuideDownload title="오늘 밤 함께 읽을 명작 동화를 골라 보세요" />
+예시는 모두 한 장면으로 들었어요. 아이가 보라색 목도리를 두른 토끼 인형을 안고 정원으로 나서는, 위 그림의 장면이에요.
+
+## 1. 이 그림에서 뭐가 제일 마음에 들어?
+
+**그림을 오래 들여다볼 때** 건네는 질문이에요. 줄거리와 상관없는 구석의 작은 물건을 골라도 괜찮아요. 아이가 고른 쪽으로 같이 눈을 옮겨 주세요.
+
+<Talk child="토끼 귀!" adult="한쪽 귀가 살짝 접혔네. 나도 손으로 이렇게 접어 볼래." />
+
+말없이 손가락으로 가리키기만 해도 대답이에요. 그럴 때는 보이는 모양을 어른이 한마디로 말해 주세요.
+
+## 2. 네가 주인공이라면 어디로 갈래?
+
+**주인공이 길을 떠나는 장면**에서 물어보세요. 아이가 이야기 안으로 한 걸음 들어와요.
+
+<Talk child="이불 속으로!" adult="그럼 이불 한쪽을 살짝 들어서 토끼가 들어올 문을 만들어 주자." />
+
+고르기 어려워하면 “꽃밭으로 갈까, 나무 밑으로 갈까?” 하고 두 곳을 짚어 주세요. 둘 중 하나를 고르는 것은 훨씬 쉬워요.
+
+## 3. 다음 장에선 무슨 일이 생길까?
+
+**책장을 넘기기 직전**에 잠깐 기다렸다가 물어보세요.
+
+<Talk child="목도리가 날아가!" adult="휘리릭, 바람이 불었구나. 목도리가 어디에 내려앉는지 같이 볼까?" />
+
+아이의 예상이 책과 달라도 고쳐 주지 않아도 돼요. “우리 이야기에서는 목도리가 날아갔고, 책에서는 토끼가 꼭 잡았네” 하고 두 이야기를 나란히 들려주세요.
+
+## 4. 오늘 너도 누군가를 기다린 적 있어?
+
+**이야기가 아이의 하루와 닮았을 때** 쓰는 질문이에요. 토끼가 친구를 기다리는 장면이라면 오늘 있었던 비슷한 일을 떠올려 보는 거예요.
+
+<Talk child="응, 그네 탈 때." adult="맞아. 네 차례가 올 때까지 같이 발로 모래에 동그라미를 그렸지." />
+
+“몰라” 하면 어른이 먼저 “나는 오늘 버스를 기다렸어” 하고 짧게 이야기해 주세요. 어른의 하루를 들으면 아이도 자기 하루를 떠올리기 쉬워져요.
+
+## 5. 내일은 어떤 모험을 떠나고 싶어?
+
+**책을 덮을 때** 건네는 마지막 질문이에요. 내일 읽을 이야기의 첫 문장을 함께 정하면서 오늘을 마무리해요.
+
+<Talk child="달까지 날아갈 거야." adult="그럼 내일 이야기는 ‘토끼가 달로 가는 표를 두 장 샀어요’로 시작하자. 오늘은 토끼도 우리도 잘 자." />
+
+벌써 눈이 감긴다면 질문은 내일로 미루고 “오늘은 여기까지 읽자” 하고 책을 덮어 주세요.
+
+## 읽을 책이 필요하다면
+
+오늘 밤 바로 읽을 책이 없다면 [명작 동화](/stories)를 펼쳐 보세요. 아기 돼지 삼형제, 빨간 모자 같은 명작을 무료로 읽을 수 있어요. 앱에서도 같은 책을 볼 수 있어요.
+
+아이가 5번 질문에 답한 모험은 다음 책의 좋은 재료예요. “달까지 날아가는 토끼”를 주제로 우리 아이가 주인공인 동화를 만들 수 있어요.
+
+- [사진 한 장으로 맞춤 그림책 만드는 법](/guide/photo-to-personalized-storybook)
+- [아끼는 인형과 친구를 동화에 등장시키는 법](/guide/friends-and-objects)
